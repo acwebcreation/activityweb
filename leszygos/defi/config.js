@@ -1,25 +1,27 @@
 /* =====================================================================
    RÉGLAGES DU DÉFI IMPOSSIBLE — le seul fichier à modifier à la main.
    ---------------------------------------------------------------------
-   1) Colle ici l'adresse et la clé « anon public » de ton projet Supabase
-      (Supabase > Project Settings > API).
-      ⚠️ JAMAIS la clé « service_role » : elle ne doit apparaître nulle part
-      dans le site.
+   1) Adresse du projet Supabase (sans /rest/v1 à la fin) et clé
+      « publishable » (sb_publishable_…, Project Settings > API Keys).
+      Elle est faite pour être publique : elle a les mêmes droits limités
+      que l'ancienne clé « anon ».
+      ⚠️ JAMAIS la clé « secret » (sb_secret_…) ni l'ancienne « service_role » :
+      elles ne doivent apparaître nulle part dans le site.
    2) Tant que ces deux champs sont vides, le site fonctionne quand même
       avec les dates ci-dessous (sans compteurs ni carte en direct).
    Astuce test : ajoute ?demo=1 à l'adresse d'une page pour voir la carte
    et les classements remplis avec de fausses données.
    ===================================================================== */
 window.DEFI_CONFIG = {
-  supabaseUrl: "",       // ex. "https://abcdefghijkl.supabase.co"
-  supabaseAnonKey: "",   // ex. "eyJhbGciOi..." (clé anon public)
+  supabaseUrl: "https://cieslansoxttfmhspsqm.supabase.co",
+  supabaseAnonKey: "sb_publishable_MaKdC1mAeERAg8rHbGmHDA_jtdL9y5T",   // clé publishable
 
   youtube: "https://www.youtube.com/@LesZygos",
   siteUrl: "https://www.activityweb.be/leszygos/defi/",
 
   // Lien « Marques et créateurs : contactez-nous » (mailto:… ou page de contact).
   // Vide = le texte s'affiche sans lien.
-  contactMarques: "",
+  contactMarques: "mailto:games@activityweb.be?subject=D%C3%A9fi%20Impossible%20%E2%80%93%20blocs%20et%20sponsoring",
 
   // Utilisées seulement si Supabase n'est pas encore branché.
   // Heures de Bruxelles écrites avec leur décalage (+01:00 en hiver).

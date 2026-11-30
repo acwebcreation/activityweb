@@ -75,6 +75,20 @@
   .pack h3{font-size:24px}
   .pack p{color:var(--muted);font-size:14px;margin-top:4px}
   .pack .valeur{display:inline-block;margin-top:10px;font-weight:700;color:var(--or)}
+  .pack .puces{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+  .pack .puces span{background:rgba(255,122,26,.14);border:1px solid rgba(255,122,26,.45);color:#ffd2b0;border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:700}
+  .pack ul{list-style:none;display:grid;gap:9px;margin:14px 0 4px}
+  .pack li{display:flex;gap:10px;font-size:14px;line-height:1.4}
+  .pack li .e{font-size:20px;line-height:1.1;flex-shrink:0;width:24px;text-align:center}
+  .pack li b{color:var(--text)}
+  .pack li span.t{color:var(--muted)}
+  .pack details{margin-top:12px;border-top:1px dashed rgba(255,255,255,.15);padding-top:10px;font-size:13.5px;color:var(--muted)}
+  .pack summary{cursor:pointer;font-weight:700;color:var(--text);list-style:none;min-height:32px;display:flex;align-items:center}
+  .pack summary::-webkit-details-marker{display:none}
+  .pack summary::after{content:'＋';margin-left:auto;color:var(--orange)}
+  .pack details[open] summary::after{content:'－'}
+  .pack details p{margin-top:8px;font-size:13.5px}
+  .pack .avert{font-size:12px;color:var(--faint)}
   .inclus{list-style:none;display:grid;gap:8px}
   .inclus li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
   .inclus .ico{font-size:24px;width:30px;flex-shrink:0;text-align:center}
@@ -204,13 +218,27 @@
     <div class="pack">
       <span class="ruban">🎁 OFFERT TOUT DE SUITE</span>
       <div class="ligne1">
-        <span class="ico">🎉</span>
+        <span class="ico">🎄</span>
         <div>
           <h3>Le Pack Fêtes des Zygos</h3>
-          <p>En PDF, dans ta boîte mail dès ton inscription. Pas besoin d'attendre le départ.</p>
+          <p>Une soirée de jeux complète pour le réveillon, prête à imprimer en 10 minutes&nbsp;!</p>
         </div>
       </div>
-      <span class="valeur">Valeur : environ 25 €</span>
+      <div class="puces"><span>PDF de 144 pages</span><span>2 à 20 joueurs</span><span>Dès 6 ans</span><span>Téléchargement immédiat</span></div>
+      <ul>
+        <li><span class="e">🤔</span><span><b>Tu préfères&nbsp;? Spécial Noël</b> <span class="t">: 168 cartes à découper (famille, enfants, gages, cartes à inventer) + les règles</span></span></li>
+        <li><span class="e">👵</span><span><b>Quiz de Noël d'Autrefois</b> <span class="t">: 80 jeux en gros caractères pour jouer avec les grands-parents (souvenirs des années 50 à 70)</span></span></li>
+        <li><span class="e">✨</span><span><b>Le Carnet de Bons Magiques de Noël</b> <span class="t">: à glisser sous le sapin</span></span></li>
+        <li><span class="e">🏆</span><span><b>Le Grand Tournoi du Réveillon</b> <span class="t">: feuilles de scores par équipes et par joueur, feuille de réponses du quiz et diplôme du champion</span></span></li>
+        <li><span class="e">📋</span><span><b>Un programme de soirée en 3 manches</b><span class="t">, clé en main</span></span></li>
+      </ul>
+      <span class="valeur">Valeur : environ 25 €, offert avec ton inscription</span>
+      <details>
+        <summary>Pour qui ? Comment ça marche ?</summary>
+        <p><b style="color:#fff">Pour qui&nbsp;?</b> De 2 à 20 joueurs, dès 6 ans. Idéal pour le réveillon, le repas du 25, les soirées en famille et les vacances.</p>
+        <p><b style="color:#fff">Comment ça marche&nbsp;?</b> Téléchargement immédiat après l'achat, sans attendre le départ du défi. Imprime chez toi en A4, autant de fois que tu veux pour ta famille. Pas d'imprimante&nbsp;? Les jeux se lisent aussi sur un téléphone ou une tablette.</p>
+        <p class="avert">⚠️ Produit numérique : aucun envoi physique. Usage personnel et familial uniquement, revente et partage interdits.</p>
+      </details>
     </div>
     <ul class="inclus">
       <li><span class="ico">🧠</span><span><b>Ta partie du Défi Impossible</b><small>10 niveaux, 3 vies, une seule tentative, quand tu veux pendant 7 jours</small></span></li>
@@ -273,7 +301,7 @@
   <section>
     <div class="carte final">
       <div class="prix">10 €</div>
-      <p>Le Pack Fêtes tout de suite, ta partie, ta vitrine, des points pour ton pays, ton certificat et ton nom au générique.</p>
+      <p>Le Pack Fêtes (144 pages de jeux pour le réveillon) tout de suite, ta partie, ta vitrine, des points pour ton pays, ton certificat et ton nom au générique.</p>
       <a class="btn btn-orange" href="inscription.html">Je m'inscris et je reçois mon Pack Fêtes</a>
     </div>
     <p class="marques">Marques et créateurs : blocs et sponsoring, <a id="contact-marques">contactez-nous</a></p>
@@ -292,7 +320,7 @@
   <a class="yt" data-lien="youtube" href="https://www.youtube.com/@LesZygos" target="_blank" rel="noopener">▶️ La chaîne Les Zygos</a>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="commun.js"></script>
 <script src="accueil.js"></script>
