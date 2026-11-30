@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merci ! – Le Défi Impossible des Zygos</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/leszygos/mascotte.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="defi.css">
+<style>
+  main{text-align:center}
+  h1{font-size:clamp(32px,9vw,44px);margin:10px 0 6px}
+  .sous{color:var(--muted);margin-bottom:18px}
+  .attente{padding:40px 0}
+  .roue{width:54px;height:54px;border:5px solid var(--card2);border-top-color:var(--orange);border-radius:50%;margin:0 auto 18px;animation:tourne 1s linear infinite}
+  @keyframes tourne{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){.roue{animation-duration:3s}}
+  .bloc{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px;text-align:left}
+  .bloc .t{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:4px}
+  .bloc b.grand{font-family:'Baloo 2',sans-serif;font-size:24px;line-height:1.15;display:block}
+  .points{border-color:var(--orange);background:linear-gradient(160deg,#2a1608,#1b1b1b 70%);text-align:center}
+  .points .dr{font-size:48px;line-height:1}
+  .points b.grand{color:var(--orange)}
+  .btn-pack{min-height:76px;font-size:21px}
+  .note{font-size:13px;color:var(--faint);margin-top:8px}
+  .lien-ref{display:block;word-break:break-all;background:var(--bg);border:2px dashed var(--orange);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0 12px;color:var(--text);text-decoration:none}
+  .doublon{background:#3a2a10;border:2px solid var(--or);border-radius:14px;padding:12px;margin-bottom:12px;font-size:14px;text-align:left}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+  .confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:tombe 2.8s ease-in forwards}
+  @keyframes tombe{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+  @media (prefers-reduced-motion:reduce){.confetti{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><img src="/leszygos/mascotte.png" alt="">Les <span>Zygos</span></a>
+  <a class="lien" href="compte.html">Mon espace</a>
+</header>
+
+<main>
+  <!-- En attente de la confirmation du webhook -->
+  <section class="attente" id="attente">
+    <div class="roue" aria-hidden="true"></div>
+    <h1 style="font-size:28px">Ton paiement est en cours de confirmation…</h1>
+    <p class="sous">Encore quelques secondes, la mascotte vérifie tout.</p>
+  </section>
+
+  <!-- Trop long -->
+  <section id="lent" hidden>
+    <img class="mascotte" src="/leszygos/mascotte.png" alt="" width="100" height="104" style="width:100px">
+    <h1 style="font-size:28px">La confirmation prend un peu plus de temps</h1>
+    <p class="sous">Pas d'inquiétude : si ton paiement est passé, ton e-mail avec le Pack Fêtes arrive dans quelques minutes (pense à regarder dans les spams).</p>
+    <button class="btn btn-orange" id="reessayer">Vérifier à nouveau</button>
+    <a class="btn btn-contour" href="compte.html">Aller à mon espace</a>
+    <p class="note">Un souci ? Écris-nous à <a href="mailto:games@activityweb.be" style="color:var(--orange)">games@activityweb.be</a></p>
+  </section>
+
+  <!-- Lien invalide -->
+  <section id="invalide" hidden>
+    <h1 style="font-size:28px">Lien introuvable</h1>
+    <p class="sous">Ce lien de confirmation n'est pas valide. Si tu as payé, tout est dans ton e-mail et dans ton espace.</p>
+    <a class="btn btn-orange" href="compte.html">Aller à mon espace</a>
+  </section>
+
+  <!-- Confirmé -->
+  <section id="ok" hidden>
+    <img class="mascotte" src="/leszygos/mascotte.png" alt="La mascotte des Zygos qui rit" width="100" height="104" style="width:100px">
+    <h1>Bienvenue, <span id="pseudo"></span>&nbsp;! 🎉</h1>
+    <p class="sous">Ton inscription est confirmée. Un e-mail vient de partir avec tout ce qu'il faut.</p>
+    <div class="doublon" id="doublon" hidden>⚠️ Tu étais déjà inscrit à cette session : ce deuxième paiement te sera remboursé. Ton pack reste disponible ci-dessous.</div>
+
+    <a class="btn btn-orange btn-pack" id="pack" href="#" rel="noopener">🎁 Télécharger mon Pack Fêtes</a>
+    <p class="note">PDF de 144 pages · ce lien est valable 7 jours, ensuite retrouve-le dans ton espace.</p>
+
+    <div class="bloc">
+      <div class="t">Ta partie</div>
+      <b class="grand" id="session"></b>
+      <span class="muted petit">10 niveaux, 3 vies, une seule tentative, à jouer quand tu veux pendant 7 jours.</span>
+    </div>
+
+    <div class="bloc points">
+      <div class="dr" id="drapeau"></div>
+      <b class="grand" id="points-titre"></b>
+      <span class="muted petit" id="points-detail"></span>
+    </div>
+
+    <div class="bloc">
+      <div class="t">Ta vitrine</div>
+      <p style="margin-bottom:10px">Ton lien et ton accroche affichés au classement, vus par tous les joueurs.</p>
+      <a class="btn btn-contour" href="compte.html">✍️ Remplir ma vitrine</a>
+    </div>
+
+    <div class="bloc">
+      <div class="t">Fais gagner ton pays</div>
+      <p>Chaque ami inscrit = 10 points de plus pour son pays. Voici ton lien :</p>
+      <a class="lien-ref" id="ref" href="#"></a>
+      <button class="btn btn-bleu" id="inviter">📲 Inviter mes amis</button>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <p><b style="color:var(--muted)">Aucun gain en argent</b> : on joue pour la gloire, la visibilité et son pays.</p>
+  <p>Régime particulier de franchise des petites entreprises — TVA non applicable.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="commun.js"></script>
+<script src="merci.js"></script>
+</body>
+</html>

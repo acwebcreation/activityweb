@@ -2,40 +2,123 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Inscription – Le Défi Impossible des Zygos</title>
-<meta name="robots" content="noindex">
+<meta name="description" content="Inscris-toi au Défi Impossible des Zygos : 10 €, ton Pack Fêtes tout de suite, ta partie, ta vitrine et des points pour ton pays.">
 <meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://www.activityweb.be/leszygos/defi/inscription.html">
 <link rel="icon" href="/leszygos/mascotte.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Rejoins-moi au Défi Impossible des Zygos 🔥">
+<meta property="og:description" content="10 niveaux, 3 vies, peu de gens iront au bout. Et ton pays ? Ton Pack Fêtes est offert tout de suite.">
+<meta property="og:image" content="https://www.activityweb.be/leszygos/defi/og-image.png">
+<meta property="og:url" content="https://www.activityweb.be/leszygos/defi/inscription.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="defi.css">
+<style>
+  h1{font-size:clamp(32px,9vw,42px);text-align:center;margin:6px 0 6px}
+  .sous{text-align:center;color:var(--muted);margin-bottom:16px}
+  .recap{display:flex;gap:12px;align-items:center;background:linear-gradient(160deg,#2a1608,#1b1b1b 70%);border:2px solid var(--orange);border-radius:var(--radius);padding:14px 16px;margin-bottom:18px}
+  .recap .prix{white-space:nowrap;flex-shrink:0;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--orange)}
+  .recap p{font-size:14px;color:var(--muted);line-height:1.35}
+  .recap b{color:var(--text)}
+  .bandeau{border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+  .bandeau.info{background:#10233a;border:2px solid var(--blue)}
+  .bandeau.alerte{background:#3a1212;border:2px solid var(--ko)}
+  .bandeau.ok{background:#0f2f1b;border:2px solid var(--ok)}
+  form{display:grid;gap:16px}
+  label.champ{display:grid;gap:6px;font-weight:700;font-size:15px}
+  label.champ small{font-weight:500;color:var(--muted);font-size:13px}
+  input[type=text],input[type=email],select{width:100%;min-height:54px;padding:12px 14px;background:var(--card);color:var(--text);border:2px solid #3a3a3a;border-radius:14px;
+    font:500 17px 'Poppins',sans-serif;-webkit-appearance:none;appearance:none}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 16px) 23px;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+  input:focus,select:focus{outline:none;border-color:var(--orange)}
+  .etat{font-size:13px;font-weight:600;min-height:18px}
+  .etat.ok{color:var(--ok)} .etat.ko{color:#ff8a8a} .etat.attente{color:var(--muted)}
+  .champ.erreur input,.champ.erreur select{border-color:var(--ko)}
+  .cases{display:grid;gap:10px}
+  .case{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px;font-size:14px;line-height:1.4;cursor:pointer}
+  .case input{width:24px;height:24px;margin:1px 0 0;accent-color:var(--orange)}
+  .case.erreur{border-color:var(--ko)}
+  .case a{color:var(--orange)}
+  .case .opt{color:var(--faint);font-size:12px}
+  .session{font-size:14px;color:var(--muted);text-align:center}
+  .session b{color:var(--text)}
+  .erreur-globale{color:#ff8a8a;font-weight:700;text-align:center;min-height:20px}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .moyens{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:-4px}
+  .moyens span{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .rassure{font-size:12.5px;color:var(--faint);text-align:center;line-height:1.5}
+</style>
 </head>
 <body>
 <header class="top">
   <a class="logo" href="./"><img src="/leszygos/mascotte.png" alt="">Les <span>Zygos</span></a>
-  <a class="lien" href="./">← Le défi</a>
+  <a class="lien" href="compte.html">Mon espace</a>
 </header>
-<main class="provisoire">
-  <img class="mascotte" src="/leszygos/mascotte.png" alt="" width="110" height="114">
-  <h1>Les inscriptions <span>arrivent</span>&nbsp;!</h1>
-  <p>Les inscriptions ouvrent le <b style="color:#fff">samedi 5 décembre 2026</b>.</p>
-  <div class="carte">
-    <p style="color:#fff;font-weight:700;margin-bottom:8px">Pour 10 €, tu recevras :</p>
-    <ul>
-      <li>🎁 le Pack Fêtes des Zygos tout de suite : une soirée de jeux complète pour le réveillon (PDF de 144 pages)</li>
-      <li>🧠 ta partie du Défi Impossible (10 niveaux, 3 vies)</li>
-      <li>🔗 ta vitrine au classement</li>
-      <li>🚩 des points pour ton pays</li>
-      <li>🏅 ton certificat et ton nom au générique final</li>
-    </ul>
+
+<main>
+  <h1>Je m'<span>inscris</span></h1>
+  <p class="sous">1 minute, et ton Pack Fêtes arrive tout de suite.</p>
+
+  <div class="recap">
+    <span class="prix">10 €</span>
+    <p><b>🎁 Pack Fêtes (144 pages) tout de suite</b> + ta partie du Défi Impossible + ta vitrine + 10 points pour ton pays + ton certificat + ton nom au générique.</p>
   </div>
-  <p>En attendant, entraîne-toi :</p>
-  <a class="btn btn-orange" href="essai.html">🎮 Essayer gratuitement (5 questions)</a>
-  <a class="btn btn-contour" href="./">Retour au défi</a>
+
+  <div class="bandeau alerte" id="annule" hidden>Paiement annulé : rien n'a été débité. Tes infos sont gardées, tu peux réessayer quand tu veux.</div>
+  <div class="bandeau ok" id="parraine" hidden>🤝 Tu as été invité par un ami : ton inscription lui fera plaisir&nbsp;!</div>
+  <div class="bandeau alerte" id="ferme" hidden>Les inscriptions sont fermées pour le moment. Reviens bientôt pour la prochaine session&nbsp;!</div>
+
+  <form id="form" novalidate>
+    <label class="champ" id="c-pseudo">Ton pseudo <small>3 à 20 caractères, affiché au classement</small>
+      <input type="text" id="pseudo" name="pseudo" autocomplete="nickname" maxlength="20" required autocapitalize="off" spellcheck="false" placeholder="ex. Koffi225, LaBelgeQuiRit">
+      <span class="etat" id="pseudo-etat" aria-live="polite"></span>
+    </label>
+
+    <label class="champ" id="c-pays">Ton pays <small>Il gagne 10 points dès ton inscription</small>
+      <select id="pays" name="pays" required><option value="">Choisis ton pays…</option></select>
+      <span class="etat" id="pays-etat"></span>
+    </label>
+
+    <label class="champ" id="c-ville">Ta ville
+      <input type="text" id="ville" name="ville" autocomplete="address-level2" maxlength="60" required placeholder="ex. Liège, Abidjan, Dakar, Lyon">
+      <span class="etat" id="ville-etat"></span>
+    </label>
+
+    <label class="champ" id="c-email">Ton e-mail <small>Pour recevoir ton Pack Fêtes et ton lien de connexion. Jamais affiché.</small>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required autocapitalize="off" spellcheck="false" placeholder="toi@exemple.com">
+      <span class="etat" id="email-etat"></span>
+    </label>
+
+    <div class="cases">
+      <label class="case" id="c-cgv"><input type="checkbox" id="cgv" required>
+        <span>J'accepte le <a href="reglement.html" target="_blank">règlement</a> et les <a href="cgv.html" target="_blank">CGV</a>.</span></label>
+      <label class="case" id="c-renonciation"><input type="checkbox" id="renonciation" required>
+        <span>Je demande à recevoir le Pack Fêtes immédiatement et je renonce à mon droit de rétractation pour ce contenu numérique.</span></label>
+      <label class="case"><input type="checkbox" id="emails">
+        <span>J'accepte de recevoir les e-mails du défi (rappel du départ, résultats). <span class="opt">Facultatif</span></span></label>
+    </div>
+
+    <p class="session" id="session"></p>
+    <p class="erreur-globale" id="erreur" role="alert"></p>
+    <button class="btn btn-orange" type="submit" id="payer">Payer 10 € et recevoir mon Pack Fêtes</button>
+    <div class="moyens"><span>💳 Carte</span><span>Bancontact</span><span> Apple Pay</span><span>Google Pay</span></div>
+    <p class="rassure">🔒 Paiement sécurisé par Stripe. Aucun gain en argent, aucun tirage au sort.<br>Régime particulier de franchise des petites entreprises — TVA non applicable.</p>
+  </form>
 </main>
+
 <footer class="pied">
   <nav><a href="reglement.html">Règlement</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a></nav>
-  <p><b style="color:var(--muted)">Aucun gain en argent</b> : on joue pour la gloire, la visibilité et son pays.</p>
+  <p>Déjà inscrit ? <a href="compte.html">Accède à ton espace</a></p>
 </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="commun.js"></script>
+<script src="inscription.js"></script>
 </body>
 </html>

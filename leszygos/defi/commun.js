@@ -129,6 +129,67 @@
   function lienSur(url) { try { const u = new URL(url); return u.protocol === 'https:' ? u.href : null; } catch (e) { return null; } }
   function domaine(url) { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (e) { return ''; } }
 
+
+  /* ---------- Parrainage : on retient ?ref=CODE (30 jours) ---------- */
+  (function retenirRef() {
+    const ref = (params.get('ref') || '').trim().toUpperCase();
+    if (/^[A-Z0-9]{6,12}$/.test(ref)) stockage.ecrire('defiZygos.ref', { code: ref, le: Date.now() });
+  })();
+  function codeParrainage() {
+    const r = stockage.lire('defiZygos.ref');
+    return r && r.code && Date.now() - (r.le || 0) < 30 * 86400000 ? r.code : '';
+  }
+
+  /* ---------- Appel d'une Edge Function (réponse JSON, même en cas d'erreur) ---------- */
+  async function appeler(nom, corps) {
+    if (!C.supabaseUrl || !C.supabaseAnonKey) return { ok: false, status: 0, data: { erreur: 'Service indisponible.' } };
+    let jeton = C.supabaseAnonKey;
+    if (sb) { try { const { data } = await sb.auth.getSession(); if (data && data.session) jeton = data.session.access_token; } catch (e) { /* visiteur */ } }
+    try {
+      const r = await fetch(`${C.supabaseUrl}/functions/v1/${nom}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: C.supabaseAnonKey, Authorization: `Bearer ${jeton}` },
+        body: JSON.stringify(corps || {})
+      });
+      let data = null; try { data = await r.json(); } catch (e) { data = {}; }
+      return { ok: r.ok, status: r.status, data };
+    } catch (e) {
+      return { ok: false, status: 0, data: { erreur: 'Connexion impossible. Vérifie ton réseau et réessaie.' } };
+    }
+  }
+
+  /* ---------- Règles de validation (identiques au serveur) ---------- */
+  const regles = {
+    pseudo: /^[\p{L}\p{N} _.'-]{3,20}$/u,
+    pseudoInterdit: /(zygo|admin|modérat|moderat|support|staff|officiel)/i,
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
+    raccourcisseurs: ['bit.ly', 'bitly.com', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'is.gd', 'v.gd', 'buff.ly', 'cutt.ly',
+      'rebrand.ly', 'shorturl.at', 'tiny.cc', 'rb.gy', 's.id', 't.ly', 'bl.ink', 'lnkd.in', 'shorte.st', 'adf.ly',
+      'bit.do', 'qrco.de', 'tr.im', 'x.co', 'soo.gd', 'clck.ru', 'urlz.fr', 'u.to', 'snip.ly', 'short.gy',
+      'shorturl.com', 'surl.li', 'tiny.one', 'gg.gg', 'cli.re', 'lc.cx', 'kutt.it', 'chilp.it', 'ouo.io', 'shrtco.de']
+  };
+  const nettoyer = t => String(t || '').replace(/[\u0000-\u001F\u007F\u200B-\u200F\u2028-\u202E\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim();
+  const longueur = t => [...t].length;
+  function verifierLien(brut) {
+    const t = String(brut || '').trim();
+    if (!t) return 'Indique le lien de ta vitrine.';
+    if (t.length > 300) return 'Ce lien est trop long (300 caractères maximum).';
+    let u; try { u = new URL(t); } catch (e) { return 'Ce lien n\'est pas valide. Il doit commencer par https://'; }
+    if (u.protocol !== 'https:') return 'Le lien doit commencer par https:// (site sécurisé).';
+    if (u.username || u.password || (u.port && u.port !== '443')) return 'Ce lien n\'est pas accepté.';
+    const h = u.hostname.toLowerCase().replace(/\.$/, '');
+    if (!h.includes('.') || /^[\d.]+$/.test(h) || h.includes(':') || h === 'localhost' || h.endsWith('.local')) return 'Indique l\'adresse d\'un vrai site (ex. https://www.monsite.be).';
+    const s = h.replace(/^www\./, '');
+    if (regles.raccourcisseurs.some(r => s === r || s.endsWith('.' + r))) return 'Les liens raccourcis (bit.ly, tinyurl…) ne sont pas acceptés : colle l\'adresse complète.';
+    return null;
+  }
+  // Session dans laquelle une inscription faite maintenant sera rangée (même règle que le serveur)
+  function sessionInscription(sessions, now) {
+    now = now || new Date();
+    return sessions.find(s => now < s.inscriptions_fin && now < s.fin) || null;
+  }
+
   window.Defi = { C, sb, demo, TZ, stockage, jourBruxelles, formatDate, formatJourHeure, heureLocaleSiDifferente,
-    situation, chargerSessions, chargerPays, partager, copier, toast, el, nombre, pct, lienSur, domaine };
+    situation, chargerSessions, chargerPays, partager, copier, toast, el, nombre, pct, lienSur, domaine,
+    codeParrainage, appeler, regles, nettoyer, longueur, verifierLien, sessionInscription };
 })();

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mon espace – Le Défi Impossible des Zygos</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/leszygos/mascotte.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="defi.css">
+<style>
+  h1{font-size:clamp(30px,8.5vw,40px);margin:8px 0 6px}
+  .sous{color:var(--muted);margin-bottom:16px}
+  input[type=text],input[type=email],input[type=url]{width:100%;min-height:54px;padding:12px 14px;background:var(--card);color:var(--text);border:2px solid #3a3a3a;border-radius:14px;font:500 17px 'Poppins',sans-serif}
+  input:focus{outline:none;border-color:var(--orange)}
+  label.champ{display:grid;gap:6px;font-weight:700;font-size:15px;margin-bottom:14px}
+  label.champ small{font-weight:500;color:var(--muted);font-size:13px}
+  .etat{font-size:13px;font-weight:600;min-height:18px}
+  .etat.ko{color:#ff8a8a} .etat.ok{color:var(--ok)}
+  .compteur{font-size:12.5px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+  .compteur.ko{color:#ff8a8a}
+  .carte{margin-bottom:14px}
+  .carte .t{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:6px}
+  .identite{display:flex;gap:14px;align-items:center}
+  .identite .dr{font-size:44px;line-height:1}
+  .identite b{font-family:'Baloo 2',sans-serif;font-size:26px;line-height:1.1;display:block}
+  .participations{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .participations button{background:var(--bg);color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:6px 12px;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+  .participations button[aria-pressed="true"]{border-color:var(--orange);color:var(--text)}
+  .lien-ref{display:flex;gap:8px;align-items:stretch;margin:8px 0}
+  .lien-ref input{flex:1;font-size:14px;min-height:48px}
+  .lien-ref button{flex-shrink:0;width:auto;min-height:48px;padding:0 16px;font-size:15px}
+  .bonus{display:flex;gap:6px;margin-top:10px}
+  .bonus i{flex:1;height:12px;border-radius:4px;background:var(--card2)}
+  .bonus i.plein{background:var(--orange)}
+  .statut{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:10px}
+  .statut.en_attente{background:#3a2a10;color:var(--or)}
+  .statut.validee{background:#0f2f1b;color:var(--ok)}
+  .statut.refusee{background:#3a1212;color:#ff8a8a}
+  .apercu-t{font-size:12px;color:var(--faint);margin:6px 0 6px}
+  /* Même rendu que le Top 10 des vitrines de l'accueil */
+  .vitrine{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 12px;list-style:none}
+  .vitrine .num{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;color:var(--orange);text-align:center}
+  .vitrine .qui{min-width:0}
+  .vitrine .qui b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vitrine .qui span{display:block;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+  .vitrine .aller{font-size:13px;font-weight:700;color:var(--blue);border:2px solid var(--blue);border-radius:10px;padding:6px 10px;white-space:nowrap;text-decoration:none}
+  .partie{text-align:center;border-style:dashed}
+  .partie .ico{font-size:40px}
+  .partie b{font-family:'Baloo 2',sans-serif;font-size:22px;display:block;line-height:1.15;margin:6px 0}
+  .deconnexion{display:block;margin:20px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:500 14px 'Poppins',sans-serif;cursor:pointer;padding:10px}
+  .bandeau{border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}
+  .bandeau.ok{background:#0f2f1b;border:2px solid var(--ok)}
+  .bandeau.alerte{background:#3a1212;border:2px solid var(--ko)}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><img src="/leszygos/mascotte.png" alt="">Les <span>Zygos</span></a>
+  <a class="lien" href="./">← Le défi</a>
+</header>
+
+<main>
+  <!-- Chargement -->
+  <section id="chargement" class="centre" style="padding:40px 0"><p class="muted">Chargement de ton espace…</p></section>
+
+  <!-- Connexion par lien magique -->
+  <section id="connexion" hidden>
+    <img class="mascotte" src="/leszygos/mascotte.png" alt="" width="90" height="93" style="width:90px">
+    <h1 class="centre">Mon <span>espace</span></h1>
+    <p class="sous centre">Pas de mot de passe : indique l'e-mail utilisé à l'inscription, on t'envoie un lien de connexion.</p>
+    <div class="bandeau alerte" id="lien-expire" hidden>Ce lien de connexion a expiré ou a déjà servi. Demande-en un nouveau ci-dessous.</div>
+    <form id="form-connexion" novalidate>
+      <label class="champ">Ton e-mail
+        <input type="email" id="email" autocomplete="email" inputmode="email" required autocapitalize="off" spellcheck="false" placeholder="toi@exemple.com">
+        <span class="etat" id="email-etat" aria-live="polite"></span>
+      </label>
+      <button class="btn btn-orange" type="submit" id="envoyer-lien">Recevoir mon lien de connexion</button>
+    </form>
+    <div class="bandeau ok" id="lien-envoye" hidden style="margin-top:14px">📬 Si tu es inscrit avec cette adresse, un lien de connexion vient de partir. Ouvre-le sur ce téléphone. Rien reçu d'ici 2 minutes ? Regarde dans les spams.</div>
+    <p class="centre petit muted" style="margin-top:18px">Pas encore inscrit ? <a href="inscription.html" style="color:var(--orange)">Je m'inscris</a></p>
+  </section>
+
+  <!-- Connecté, mais aucune inscription payée -->
+  <section id="vide" hidden class="centre">
+    <h1>Aucune inscription</h1>
+    <p class="sous">Ce compte n'a pas encore d'inscription payée. Si tu viens de payer, attends une minute et recharge la page.</p>
+    <a class="btn btn-orange" href="inscription.html">Je m'inscris</a>
+    <button class="deconnexion" data-deconnexion>Me déconnecter</button>
+  </section>
+
+  <!-- Espace joueur -->
+  <section id="espace" hidden>
+    <h1>Bonjour <span id="pseudo"></span>&nbsp;👋</h1>
+    <p class="sous" id="bienvenue">Content de te revoir dans le défi.</p>
+
+    <div class="carte">
+      <div class="identite">
+        <span class="dr" id="drapeau"></span>
+        <div><b id="pays-nom"></b><span class="muted petit" id="ville"></span></div>
+      </div>
+      <p style="margin-top:10px" id="session-texte"></p>
+      <div class="participations" id="participations" hidden></div>
+    </div>
+
+    <div class="carte">
+      <div class="t">Ton Pack Fêtes</div>
+      <button class="btn btn-orange" id="pack">🎁 Télécharger mon Pack Fêtes</button>
+      <p class="etat ko" id="pack-etat"></p>
+    </div>
+
+    <div class="carte partie">
+      <span class="ico">🧠</span>
+      <div class="t">Ta partie</div>
+      <b id="partie-texte">Ta partie s'ouvrira bientôt</b>
+      <span class="muted petit">10 niveaux, 3 vies, une seule tentative. Prépare tes neurones.</span>
+    </div>
+
+    <div class="carte">
+      <div class="t">Ton lien de parrainage</div>
+      <p class="petit muted">Chaque ami inscrit avec ton lien rapporte 10 points à son pays.</p>
+      <div class="lien-ref">
+        <input type="text" id="ref" readonly aria-label="Ton lien de parrainage">
+        <button class="btn btn-orange" id="copier">Copier</button>
+      </div>
+      <button class="btn btn-bleu" id="partager">📲 Inviter mes amis</button>
+      <p style="margin-top:14px"><b id="filleuls">0 ami inscrit</b> grâce à toi</p>
+      <div class="bonus" id="bonus" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p class="petit muted" style="margin-top:6px">3 amis inscrits = 1 épreuve bonus (bientôt disponible).</p>
+    </div>
+
+    <div class="carte" id="vitrine-carte">
+      <div class="t">Ta vitrine</div>
+      <span class="statut" id="vitrine-statut" hidden></span>
+      <p class="petit muted" style="margin-bottom:12px">Ton lien et ton accroche, affichés au classement. Chaque vitrine est vérifiée à la main avant publication.</p>
+      <form id="form-vitrine" novalidate>
+        <label class="champ">Ton lien <small>Site, chaîne, boutique, réseau… (https:// obligatoire, pas de lien raccourci)</small>
+          <input type="url" id="lien" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://www.monsite.be">
+          <span class="etat" id="lien-etat"></span>
+        </label>
+        <label class="champ">Ton accroche <small>80 caractères maximum</small>
+          <input type="text" id="accroche" maxlength="120" placeholder="ex. Mes recettes de thieb en vidéo, simple et rapide">
+          <span class="compteur" id="compteur">0 / 80</span>
+          <span class="etat" id="accroche-etat"></span>
+        </label>
+        <p class="apercu-t">Aperçu au classement :</p>
+        <ol style="padding:0;margin:0 0 14px"><li class="vitrine" id="apercu">
+          <span class="num">?</span>
+          <div class="qui"><b id="apercu-nom"></b><span id="apercu-accroche">Ton accroche apparaîtra ici</span></div>
+          <a class="aller" id="apercu-lien" href="#" target="_blank" rel="noopener nofollow">Voir ↗</a>
+        </li></ol>
+        <button class="btn btn-orange" type="submit" id="envoyer-vitrine">Envoyer ma vitrine</button>
+        <p class="etat" id="vitrine-message" style="margin-top:8px;text-align:center"></p>
+      </form>
+    </div>
+
+    <button class="deconnexion" data-deconnexion>Me déconnecter</button>
+  </section>
+</main>
+
+<footer class="pied">
+  <nav><a href="reglement.html">Règlement</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a></nav>
+  <p>Une question ? <a href="mailto:games@activityweb.be">games@activityweb.be</a></p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="commun.js"></script>
+<script src="compte.js"></script>
+</body>
+</html>

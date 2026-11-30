@@ -27,7 +27,7 @@ window.DEFI_CONFIG = {
   // Heures de Bruxelles écrites avec leur décalage (+01:00 en hiver).
   sessionsSecours: [
     { id: 1, nom: "Session 1",
-      inscriptions_debut: "2026-12-05T00:00:00+01:00", inscriptions_fin: "2026-12-20T23:59:59+01:00",
+      inscriptions_debut: "2026-12-01T00:00:00+01:00", inscriptions_fin: "2026-12-20T23:59:59+01:00",
       debut: "2026-12-14T12:00:00+01:00", fin: "2026-12-20T23:59:59+01:00" },
     { id: 2, nom: "Session 2",
       inscriptions_debut: "2026-12-21T00:00:00+01:00", inscriptions_fin: "2027-01-03T23:59:59+01:00",

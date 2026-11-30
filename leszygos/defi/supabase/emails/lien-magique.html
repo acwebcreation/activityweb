@@ -1,0 +1,23 @@
+<!-- Modèle « Magic Link » de Supabase (Authentication > Emails > Templates > Magic Link)
+     Sujet : 🔑 Ton lien pour entrer dans le Défi Impossible -->
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f4f1ee"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:520px;background:#ffffff;border-radius:18px;font-family:Arial,Helvetica,sans-serif;color:#222222">
+<tr><td align="center" style="padding:28px 24px 10px">
+  <img src="https://www.activityweb.be/leszygos/mascotte.png" width="80" height="83" alt="La mascotte des Zygos" style="display:block;border:0">
+  <h1 style="margin:14px 0 6px;font-size:24px;line-height:1.2;color:#111111">Ton lien de connexion 🔑</h1>
+  <p style="margin:0;font-size:16px;line-height:1.5;color:#555555">Pas de mot de passe chez les Zygos : appuie sur le bouton et tu entres directement dans ton espace joueur.</p>
+</td></tr>
+<tr><td align="center" style="padding:16px 24px 6px">
+  <table role="presentation" cellspacing="0" cellpadding="0" border="0"><tr><td style="border-radius:14px;background:#FF7A1A">
+    <a href="{{ .ConfirmationURL }}" target="_blank" style="display:inline-block;padding:16px 28px;font-family:Arial,Helvetica,sans-serif;font-size:18px;font-weight:bold;color:#111111;text-decoration:none;border-radius:14px">Entrer dans mon espace</a>
+  </td></tr></table>
+  <p style="margin:12px 0 0;font-size:13px;color:#777777">Ce lien est valable 24 h et ne fonctionne qu'une seule fois.</p>
+</td></tr>
+<tr><td style="padding:18px 24px 26px">
+  <p style="margin:0;font-size:13px;line-height:1.5;color:#888888">Tu n'as rien demandé ? Ignore simplement cet e-mail : personne ne peut entrer sans ce lien.<br>
+  Le bouton ne marche pas ? Copie cette adresse dans ton navigateur :<br>
+  <a href="{{ .ConfirmationURL }}" style="color:#FF7A1A;word-break:break-all">{{ .ConfirmationURL }}</a></p>
+  <p style="margin:14px 0 0;font-size:13px;color:#555555">À tout de suite,<br><b>Les Zygos</b> 🧡</p>
+</td></tr>
+</table>
+</td></tr></table>
