@@ -1,0 +1,70 @@
+/* Le Défi Impossible des Zygos — styles communs (mobile d'abord) */
+:root{
+  --bg:#111111; --card:#1b1b1b; --card2:#222; --line:#2a2a2a;
+  --orange:#FF7A1A; --orange-fonce:#e2630a; --blue:#2D9CFF;
+  --text:#ffffff; --muted:#b8b8b8; --faint:#7a7a7a;
+  --ok:#22C55E; --ko:#EF4444; --or:#FFD400;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--text);font-family:'Poppins',system-ui,sans-serif;font-size:16px;line-height:1.5;min-height:100vh;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+h1,h2,h3,.baloo{font-family:'Baloo 2',sans-serif;font-weight:800;line-height:1.05}
+h2{font-size:28px;margin:0 0 12px}
+h2 span,h1 span,.o{color:var(--orange)}
+.muted{color:var(--muted)}
+.petit{font-size:13px}
+.centre{text-align:center}
+section{margin:34px 0}
+[hidden]{display:none!important}
+
+/* Barre du haut */
+.top{display:flex;align-items:center;justify-content:space-between;max-width:560px;margin:0 auto;padding:12px 16px 0}
+.top a.logo{display:flex;align-items:center;gap:8px;text-decoration:none;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px}
+.top a.logo img{width:34px;height:auto}
+.top a.logo span{color:var(--orange)}
+.top .lien{color:var(--muted);font-size:14px;text-decoration:none}
+
+/* Boutons : gros, lisibles d'une main */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:14px 18px;border-radius:16px;border:2px solid transparent;
+  font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;
+  transition:transform .12s, filter .12s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(.98)}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn-orange{background:var(--orange);color:#111;box-shadow:0 6px 0 var(--orange-fonce)}
+.btn-orange:active{box-shadow:0 2px 0 var(--orange-fonce);transform:translateY(4px)}
+.btn-contour{background:transparent;color:var(--text);border-color:#3a3a3a}
+.btn-bleu{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.85}
+.btn + .btn{margin-top:14px}
+
+.carte{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);padding:18px}
+.puce{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--muted)}
+
+/* Mascotte */
+.mascotte{width:110px;height:auto;margin:0 auto;animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+@media (prefers-reduced-motion:reduce){.mascotte{animation:none}}
+
+/* Pied de page */
+footer.pied{max-width:560px;margin:0 auto;padding:26px 16px 40px;text-align:center;color:var(--faint);font-size:13px;border-top:1px solid var(--line)}
+footer.pied nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-bottom:12px}
+footer.pied a{color:var(--muted)}
+footer.pied p{margin-top:6px}
+footer.pied .yt{display:inline-flex;align-items:center;gap:6px;margin-top:12px;color:var(--text);font-weight:700;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:999px;padding:8px 16px}
+
+/* Pages provisoires */
+.provisoire{text-align:center;padding-top:30px}
+.provisoire h1{font-size:34px;margin:14px 0 10px}
+.provisoire p{color:var(--muted);margin-bottom:12px}
+.provisoire .carte{text-align:left;margin:20px 0}
+.provisoire .carte li{margin:0 0 8px 18px}
+
+/* Message flottant (copie du lien…) */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#fff;color:#111;font-weight:700;padding:12px 18px;border-radius:12px;
+  box-shadow:0 8px 30px rgba(0,0,0,.4);transition:transform .25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.visible{transform:translateX(-50%) translateY(0)}

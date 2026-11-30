@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "question": "En France, « poser un lapin » à quelqu'un, c'est…",
+      "choix": ["Ne pas venir au rendez-vous", "Lui offrir un animal", "Lui raconter une blague nulle", "Arriver deux heures en avance"],
+      "bonne": 0,
+      "explication": "Poser un lapin = ne pas venir. Le pauvre lapin, lui, attend toujours devant le cinéma. 🐰"
+    },
+    {
+      "question": "Un Belge te dit : « Ça drache ! » Qu'est-ce que tu prends avant de sortir ?",
+      "choix": ["Un parapluie", "Un cornet de frites", "Ton maillot de bain", "Ton temps"],
+      "bonne": 0,
+      "explication": "« Dracher », c'est pleuvoir très fort. En Belgique, le parapluie n'est pas un accessoire, c'est un membre de la famille. ☔"
+    },
+    {
+      "question": "Tu as 3 bonbons. Ton cousin t'en prend 2, puis t'en rend 1 « par gentillesse ». Combien en as-tu ?",
+      "choix": ["1", "2", "3", "0, il a tout mangé"],
+      "bonne": 1,
+      "explication": "3 − 2 + 1 = 2 bonbons. Et un cousin qui se croit généreux alors qu'il t'en doit encore un. 🍬"
+    },
+    {
+      "question": "À Abidjan, quand un ami te dit « On est ensemble ! », ça veut dire…",
+      "choix": ["On habite dans la même maison", "Je suis avec toi, on se soutient", "On est en retard tous les deux", "On partage l'addition"],
+      "bonne": 1,
+      "explication": "« On est ensemble », c'est la solidarité ivoirienne en trois mots. Toi et les Zygos, maintenant, on est ensemble. 🤝"
+    },
+    {
+      "question": "Au Sénégal, la célèbre « teranga », c'est…",
+      "choix": ["Une danse de mariage", "Un plat de poisson", "L'hospitalité, l'art de bien accueillir", "Le nom des taxis jaunes"],
+      "bonne": 2,
+      "explication": "La teranga, c'est l'hospitalité sénégalaise : chez toi, l'invité repart toujours le ventre plein… et avec un plat à emporter. 🍲"
+    }
+  ]
+}

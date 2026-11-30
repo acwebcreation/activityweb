@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Essai gratuit – Le Défi Impossible des Zygos</title>
+<meta name="description" content="5 questions, 20 secondes chacune, 3 vies. Tu tiens le coup ? Essaie gratuitement le Défi Impossible des Zygos.">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://www.activityweb.be/leszygos/defi/essai.html">
+<link rel="icon" href="/leszygos/mascotte.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Zygos">
+<meta property="og:title" content="Je te défie au Défi Impossible des Zygos 😏">
+<meta property="og:description" content="5 questions, 20 secondes, 3 vies. Essai gratuit : tu feras mieux que moi ?">
+<meta property="og:url" content="https://www.activityweb.be/leszygos/defi/essai.html">
+<meta property="og:image" content="https://www.activityweb.be/leszygos/defi/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="defi.css">
+<style>
+  main{padding-top:10px}
+  .ecran{animation:entree .25s ease-out}
+  @keyframes entree{from{opacity:0;transform:translateY(8px)}}
+  h1{font-size:clamp(32px,9vw,42px);margin:8px 0 8px;text-align:center}
+  .intro{text-align:center;color:var(--muted);margin-bottom:18px}
+  .regles{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+
+  /* Choix du pays */
+  .pays{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+  .pays button{display:flex;align-items:center;gap:8px;min-height:54px;padding:10px 12px;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:14px;
+    font:600 15px 'Poppins',sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .pays button .dr{font-size:24px;line-height:1}
+  .pays button[aria-pressed="true"]{border-color:var(--orange);background:#2a1608}
+  .pays button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+  /* Question */
+  .hud{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:700}
+  .vies{font-size:24px;letter-spacing:2px}
+  .vies .perdue{filter:grayscale(1);opacity:.35}
+  .numero{color:var(--muted);font-size:14px}
+  .chrono{position:relative;height:16px;background:var(--card2);border-radius:999px;overflow:hidden;margin-bottom:6px}
+  .chrono i{position:absolute;inset:0 auto 0 0;width:100%;background:var(--orange);border-radius:999px}
+  .chrono.urgent i{background:var(--ko)}
+  .secondes{text-align:right;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1;margin-bottom:14px;font-variant-numeric:tabular-nums}
+  .secondes.urgent{color:var(--ko);animation:tic .5s infinite alternate}
+  @keyframes tic{to{transform:scale(1.12)}}
+  .enonce{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(24px,7vw,30px);line-height:1.15;margin-bottom:20px;min-height:3.4em}
+  .choix{display:grid;gap:10px}
+  .choix button{min-height:60px;padding:12px 16px;background:var(--card);color:var(--text);border:2px solid #3a3a3a;border-radius:16px;
+    font:600 17px 'Poppins',sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .1s}
+  .choix button:active{transform:scale(.98)}
+  .choix button:disabled{cursor:default}
+  .choix button.bon{background:#0f2f1b;border-color:var(--ok)}
+  .choix button.mauvais{background:#3a1212;border-color:var(--ko)}
+  .choix button.attenue{opacity:.45}
+  .verdict{margin-top:16px;padding:16px;border-radius:16px;background:var(--card);border:2px solid var(--line)}
+  .verdict b{font-family:'Baloo 2',sans-serif;font-size:24px;display:block;line-height:1.1;margin-bottom:4px}
+  .verdict.ok b{color:var(--ok)} .verdict.ko b{color:var(--ko)}
+  .verdict p{color:var(--muted);font-size:15px}
+  .verdict .btn{margin-top:14px}
+
+  /* Fin */
+  .score{text-align:center;margin:6px 0 4px}
+  .score .grand{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:84px;line-height:1;color:var(--orange)}
+  .score .grand small{font-size:40px;color:var(--muted)}
+  .phrase{text-align:center;font-size:18px;font-weight:600;margin:10px auto 16px;max-width:440px}
+  .mieux{text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .mieux b{color:var(--orange);font-family:'Baloo 2',sans-serif;font-size:28px}
+  .teaser{text-align:center;color:var(--muted);margin:14px 0 20px}
+  .teaser b{color:var(--text)}
+  .fin .btn-orange{min-height:72px;font-size:18px}
+  .deja{text-align:center;font-size:13px;color:var(--faint);margin-top:14px}
+  .rejouer{display:block;margin:16px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:500 15px 'Poppins',sans-serif;cursor:pointer;padding:10px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="./"><img src="/leszygos/mascotte.png" alt="">Les <span>Zygos</span></a>
+  <a class="lien" href="./">← Le défi</a>
+</header>
+
+<main>
+  <!-- Écran 1 : choix du pays -->
+  <section class="ecran" id="ecran-pays">
+    <img class="mascotte" src="/leszygos/mascotte.png" alt="" width="90" height="93" style="width:90px">
+    <h1>Essai <span>gratuit</span></h1>
+    <p class="intro">Un avant-goût du Défi Impossible. Facile… en théorie.</p>
+    <div class="regles"><span class="puce">5 questions</span><span class="puce">⏱️ 20 s chacune</span><span class="puce">❤️ 3 vies</span></div>
+    <p style="font-weight:700;margin-bottom:10px">Tu joues pour quel pays&nbsp;?</p>
+    <div class="pays" id="pays" role="group" aria-label="Choisis ton pays"></div>
+    <button class="btn btn-orange" id="go" disabled>Choisis ton pays</button>
+  </section>
+
+  <!-- Écran 2 : question -->
+  <section class="ecran" id="ecran-question" hidden>
+    <div class="hud">
+      <span class="vies" id="vies" aria-label="Vies restantes"></span>
+      <span class="numero" id="numero">Question 1 / 5</span>
+    </div>
+    <div class="chrono" id="chrono" role="progressbar" aria-label="Temps restant" aria-valuemin="0" aria-valuemax="20"><i id="chrono-barre"></i></div>
+    <div class="secondes" id="secondes" aria-hidden="true">20</div>
+    <p class="enonce" id="enonce"></p>
+    <div class="choix" id="choix"></div>
+    <div class="verdict" id="verdict" hidden aria-live="polite">
+      <b id="verdict-titre"></b>
+      <p id="verdict-texte"></p>
+      <button class="btn btn-orange" id="suivant">Question suivante →</button>
+    </div>
+  </section>
+
+  <!-- Écran 3 : fin -->
+  <section class="ecran fin" id="ecran-fin" hidden>
+    <div class="score">
+      <div class="grand"><span id="score">0</span><small>/5</small></div>
+      <div id="vies-fin" class="vies" style="margin-top:6px" aria-label="Vies restantes"></div>
+    </div>
+    <p class="phrase" id="phrase"></p>
+    <div class="mieux" id="mieux">Tu as fait mieux que <b id="mieux-pct">…</b> des visiteurs.</div>
+    <p class="teaser">La vraie partie compte <b>10 niveaux</b>, et très peu de gens atteignent le 10ᵉ.</p>
+    <a class="btn btn-orange" href="inscription.html">Je m'inscris, je reçois mon Pack Fêtes et je fais gagner mon pays</a>
+    <button class="btn btn-bleu" id="defier">📲 Défier un ami</button>
+    <p class="deja" id="deja" hidden>Ton premier score reste celui qui compte dans les statistiques 😉</p>
+    <button class="rejouer" id="rejouer">Refaire l'essai</button>
+  </section>
+</main>
+
+<footer class="pied">
+  <nav><a href="reglement.html">Règlement</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a></nav>
+  <p><b style="color:var(--muted)">Aucun gain en argent</b> : on joue pour la gloire, la visibilité et son pays.</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="commun.js"></script>
+<script src="essai.js"></script>
+</body>
+</html>

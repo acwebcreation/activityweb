@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Défi Impossible des Zygos – 10 niveaux, 3 vies</title>
+<meta name="description" content="10 niveaux. 3 vies. Peu de gens iront au bout. Et ton pays ? Le défi en ligne des Zygos : essaie gratuitement, puis fais gagner ton pays dans la Guerre des pays.">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://www.activityweb.be/leszygos/defi/">
+<link rel="icon" href="/leszygos/mascotte.png">
+
+<!-- Partage WhatsApp / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Les Zygos">
+<meta property="og:title" content="Le Défi Impossible des Zygos 🔥">
+<meta property="og:description" content="10 niveaux. 3 vies. Peu de gens iront au bout. Et ton pays ? Essaie gratuitement en 5 questions.">
+<meta property="og:url" content="https://www.activityweb.be/leszygos/defi/">
+<meta property="og:image" content="https://www.activityweb.be/leszygos/defi/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La mascotte des Zygos et le titre : Le Défi Impossible">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="defi.css">
+<style>
+  .hero{text-align:center;margin-top:8px}
+  .hero h1{font-size:clamp(38px,11vw,54px);margin:6px 0 10px}
+  .hero p{font-size:18px;color:var(--muted);max-width:420px;margin:0 auto}
+  .hero p b{color:var(--text)}
+
+  /* Compte à rebours */
+  .chrono{text-align:center;margin-top:22px;padding:18px 14px}
+  .chrono .etiquette{font-weight:700;font-size:15px;color:var(--muted)}
+  .chrono .etiquette b{color:var(--orange)}
+  .jourx{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:40px;line-height:1;color:var(--orange);margin:4px 0 6px}
+  .cases{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 10px}
+  .cases div{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:8px 2px 6px}
+  .cases b{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(28px,9vw,40px);line-height:1;font-variant-numeric:tabular-nums}
+  .cases small{font-size:12px;color:var(--muted)}
+  .chrono .detail{font-size:14px;color:var(--muted)}
+  .chrono .detail b{color:var(--text)}
+  .chrono hr{border:0;border-top:1px dashed var(--line);margin:14px 0}
+
+  /* Taux de réussite */
+  .accroche-stat{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1.15;margin-bottom:14px}
+  .accroche-stat em{font-style:normal;color:var(--orange)}
+  .barres{list-style:none;display:grid;gap:5px}
+  .barres li{display:grid;grid-template-columns:62px 1fr 48px;align-items:center;gap:8px;font-size:13px}
+  .barres .piste{height:14px;background:var(--card2);border-radius:4px;overflow:hidden}
+  .barres .rempli{height:100%;background:var(--orange);border-radius:0 4px 4px 0;min-width:2px;transition:width .6s}
+  .barres .val{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+  .attente{display:flex;gap:14px;align-items:center}
+  .attente .ico{font-size:40px}
+
+  /* Boutons principaux */
+  .ctas{margin-top:26px}
+  .ctas .btn-orange{min-height:68px;font-size:20px}
+
+  /* Bandeau À la une */
+  .une{margin-top:22px}
+  .une .titre{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:8px;text-align:center}
+  .une .rangee{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+  .une a{flex:0 0 auto;scroll-snap-align:start;display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 12px;text-decoration:none;max-width:240px}
+  .une img{width:40px;height:40px;object-fit:contain;border-radius:8px;background:#fff}
+  .une span{font-size:13px;line-height:1.25}
+
+  /* Offre 10 € */
+  .pack{position:relative;background:linear-gradient(160deg,#2a1608,#1b1b1b 70%);border:2px solid var(--orange);border-radius:var(--radius);padding:20px 18px 18px;margin-bottom:12px}
+  .pack .ruban{position:absolute;top:-13px;left:16px;background:var(--orange);color:#111;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px}
+  .pack .ligne1{display:flex;gap:14px;align-items:center}
+  .pack .ico{font-size:46px;line-height:1}
+  .pack h3{font-size:24px}
+  .pack p{color:var(--muted);font-size:14px;margin-top:4px}
+  .pack .valeur{display:inline-block;margin-top:10px;font-weight:700;color:var(--or)}
+  .inclus{list-style:none;display:grid;gap:8px}
+  .inclus li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+  .inclus .ico{font-size:24px;width:30px;flex-shrink:0;text-align:center}
+  .inclus b{display:block}
+  .inclus small{color:var(--muted);font-size:13px}
+
+  /* Carte de la Guerre des pays */
+  .guerre-entete{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .direct{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+  .direct i{width:9px;height:9px;border-radius:50%;background:var(--faint)}
+  .direct.actif i{background:#EF4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:pulse 1.6s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+  .sponsor-jour{font-size:13px;color:var(--muted);margin:-4px 0 10px}
+  .sponsor-jour a{color:var(--text);font-weight:700}
+  .sponsor-jour img{display:inline-block;height:20px;width:auto;vertical-align:middle;margin-left:4px;border-radius:4px;background:#fff}
+  .carte-wrap{position:relative;background:#0b0b0b;border:2px solid var(--line);border-radius:var(--radius);padding:8px}
+  #carte{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+  .bulle{position:absolute;pointer-events:none;background:#fff;color:#111;font-size:13px;font-weight:700;padding:6px 10px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.4);white-space:nowrap;transform:translate(-50%,-120%);z-index:3}
+  .vide{position:absolute;inset:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(17,17,17,.72);border-radius:12px}
+  .vide b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1.1;margin:8px 0}
+  .legende{margin-top:12px;width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+  .legende td{padding:6px 8px;background:var(--card)}
+  .legende td:first-child{border-radius:10px 0 0 10px;width:1%}
+  .legende td:last-child{border-radius:0 10px 10px 0;text-align:right;white-space:nowrap}
+  .legende .pastille{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px}
+  .legende .rang{color:var(--faint);font-weight:700;font-size:12px;margin-right:4px}
+  .legende .pts{font-weight:700;font-variant-numeric:tabular-nums}
+  .legende .pc{color:var(--muted);font-size:12px;margin-left:6px}
+
+  /* Pays le plus malin */
+  .malin{display:flex;gap:14px;align-items:center;border-color:var(--or)}
+  .malin .ico{font-size:44px;line-height:1}
+  .malin .titre{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--or);font-weight:700}
+  .malin b{font-family:'Baloo 2',sans-serif;font-size:26px;line-height:1.1;display:block}
+
+  /* Top 10 des vitrines */
+  .vitrines{list-style:none;display:grid;gap:8px}
+  .vitrines li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+  .vitrines .num{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:22px;color:var(--orange);text-align:center}
+  .vitrines .qui{min-width:0}
+  .vitrines .qui b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .vitrines .qui span{display:block;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .vitrines .aller{font-size:13px;font-weight:700;text-decoration:none;color:var(--blue);border:2px solid var(--blue);border-radius:10px;padding:6px 10px;white-space:nowrap}
+  .vitrines li.libre{border-style:dashed;background:transparent}
+  .vitrines li.libre .num{color:var(--faint)}
+  .vitrines li.libre a{color:var(--orange);font-weight:700}
+  .vitrines img.logo{width:34px;height:34px;object-fit:contain;border-radius:8px;background:#fff}
+
+  /* Compteurs */
+  .compteurs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+  .compteurs div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 4px}
+  .compteurs b{display:block;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(26px,8vw,36px);line-height:1;font-variant-numeric:tabular-nums}
+  .compteurs small{font-size:12px;color:var(--muted)}
+
+  /* Offre finale */
+  .final{text-align:center;border-color:var(--orange)}
+  .final .prix{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:64px;line-height:1;color:var(--orange)}
+  .final p{color:var(--muted);margin:6px 0 16px}
+  .marques{text-align:center;font-size:13px;color:var(--faint);margin-top:14px}
+  .marques a{color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="/leszygos/"><img src="/leszygos/mascotte.png" alt="">Les <span>Zygos</span></a>
+  <a class="lien" data-lien="youtube" href="https://www.youtube.com/@LesZygos" target="_blank" rel="noopener">▶ YouTube</a>
+</header>
+
+<main>
+  <!-- 1. Titre -->
+  <section class="hero" style="margin-top:6px">
+    <img class="mascotte" src="/leszygos/mascotte.png" alt="La mascotte des Zygos qui rit" width="110" height="114">
+    <h1>Le Défi <span>Impossible</span> des Zygos</h1>
+    <p><b>10 niveaux. 3 vies.</b> Peu de gens iront au bout. Et ton pays&nbsp;?</p>
+  </section>
+
+  <!-- 2. Compte à rebours -->
+  <section class="carte chrono" id="chrono" aria-label="Compte à rebours">
+    <div id="chrono-encours" hidden>
+      <div class="etiquette" id="encours-nom">Session en cours</div>
+      <div class="jourx" id="encours-jour">Jour 1 sur 7</div>
+      <div class="detail" id="encours-fin"></div>
+      <hr id="chrono-sep">
+    </div>
+    <div id="chrono-prochaine">
+      <div class="etiquette" id="prochaine-titre">Départ dans</div>
+      <div class="cases" id="cases" aria-hidden="true">
+        <div><b id="cj">--</b><small>jours</small></div>
+        <div><b id="ch">--</b><small>heures</small></div>
+        <div><b id="cm">--</b><small>min</small></div>
+        <div><b id="cs">--</b><small>sec</small></div>
+      </div>
+      <div class="detail" id="prochaine-detail"></div>
+    </div>
+  </section>
+
+  <!-- 3. Taux de réussite -->
+  <section id="reussite">
+    <h2>Le mur des <span>niveaux</span></h2>
+    <div class="carte attente" id="reussite-attente">
+      <span class="ico">🧱</span>
+      <p>Personne n'a encore tenté sa chance. Dès le départ, tu verras ici combien de joueurs tombent à chaque niveau… <b>et combien atteignent le 10ᵉ</b>.</p>
+    </div>
+    <div class="carte" id="reussite-donnees" hidden>
+      <p class="accroche-stat" id="reussite-phrase"></p>
+      <ol class="barres" id="barres" aria-label="Pourcentage des joueurs ayant atteint chaque niveau"></ol>
+      <p class="petit muted" style="margin-top:10px" id="reussite-base"></p>
+    </div>
+  </section>
+
+  <!-- 4. Boutons -->
+  <section class="ctas">
+    <a class="btn btn-orange" href="essai.html">🎮 Essayer gratuitement (5 questions)</a>
+    <a class="btn btn-contour" href="inscription.html">✍️ Je m'inscris</a>
+  </section>
+
+  <!-- Bandeau À la une (marques, offre à 40 €) : caché tant qu'il est vide -->
+  <section class="une" id="une" hidden aria-label="À la une">
+    <div class="titre">À la une · emplacements sponsorisés</div>
+    <div class="rangee" id="une-rangee"></div>
+  </section>
+
+  <!-- 5. Pour 10 €, tu reçois -->
+  <section id="offre">
+    <h2>Pour <span>10 €</span>, tu reçois</h2>
+    <div class="pack">
+      <span class="ruban">🎁 OFFERT TOUT DE SUITE</span>
+      <div class="ligne1">
+        <span class="ico">🎉</span>
+        <div>
+          <h3>Le Pack Fêtes des Zygos</h3>
+          <p>En PDF, dans ta boîte mail dès ton inscription. Pas besoin d'attendre le départ.</p>
+        </div>
+      </div>
+      <span class="valeur">Valeur : environ 25 €</span>
+    </div>
+    <ul class="inclus">
+      <li><span class="ico">🧠</span><span><b>Ta partie du Défi Impossible</b><small>10 niveaux, 3 vies, une seule tentative, quand tu veux pendant 7 jours</small></span></li>
+      <li><span class="ico">🔗</span><span><b>Ta vitrine</b><small>Ton lien et ton accroche affichés au classement</small></span></li>
+      <li><span class="ico">🚩</span><span><b>Des points pour ton pays</b><small>10 points dès ton inscription, plus 1 point par niveau atteint</small></span></li>
+      <li><span class="ico">🏅</span><span><b>Ton certificat</b><small>Bronze, Argent, Or… ou Légende si tu atteins le niveau 10</small></span></li>
+      <li><span class="ico">🎬</span><span><b>Ton nom au générique final</b><small>Dans la vidéo de fin de session sur la chaîne</small></span></li>
+    </ul>
+  </section>
+
+  <!-- 6. La Guerre des pays -->
+  <section id="guerre">
+    <div class="guerre-entete">
+      <h2>La Guerre des <span>pays</span></h2>
+      <span class="direct" id="direct"><i></i><span id="direct-txt">Direct</span></span>
+    </div>
+    <p class="sponsor-jour" id="sponsor-jour" hidden></p>
+    <p class="petit muted" style="margin:-4px 0 10px">Chaque inscription rapporte 10 points à son pays, chaque niveau atteint 1 point de plus. Plus de points = plus de territoire.</p>
+    <div class="carte-wrap" id="carte-wrap">
+      <canvas id="carte" role="img" aria-label="Carte de la Guerre des pays : 1 000 cases réparties entre les pays selon leurs points"></canvas>
+      <div class="bulle" id="bulle" hidden></div>
+      <div class="vide" id="carte-vide" hidden>
+        <span style="font-size:42px">🚩</span>
+        <b>Sois le premier à planter le drapeau de ton pays&nbsp;!</b>
+        <span class="muted petit">Les 1 000 cases sont encore libres.</span>
+      </div>
+    </div>
+    <table class="legende" id="legende" aria-label="Points et territoire de chaque pays"><tbody></tbody></table>
+  </section>
+
+  <!-- 7. Pays le plus malin -->
+  <section id="malin-section">
+    <div class="carte malin" id="malin" hidden>
+      <span class="ico">👑</span>
+      <div>
+        <div class="titre">Pays le plus malin</div>
+        <b id="malin-nom"></b>
+        <span class="petit muted" id="malin-detail"></span>
+      </div>
+    </div>
+    <p class="petit muted centre" id="malin-attente">👑 Titre « Pays le plus malin » : le meilleur niveau moyen, parmi les pays d'au moins 10 joueurs. Qui le décrochera&nbsp;?</p>
+  </section>
+
+  <!-- 8. Top 10 des vitrines -->
+  <section id="top-vitrines">
+    <h2>Top 10 des <span>vitrines</span></h2>
+    <ol class="vitrines" id="vitrines"></ol>
+  </section>
+
+  <!-- 9. Compteurs -->
+  <section>
+    <div class="compteurs">
+      <div><b id="n-inscrits">0</b><small>inscrits</small></div>
+      <div><b id="n-essais">0</b><small>essais joués</small></div>
+      <div><b id="n-pays">0</b><small>pays</small></div>
+    </div>
+  </section>
+
+  <!-- 10. L'offre -->
+  <section>
+    <div class="carte final">
+      <div class="prix">10 €</div>
+      <p>Le Pack Fêtes tout de suite, ta partie, ta vitrine, des points pour ton pays, ton certificat et ton nom au générique.</p>
+      <a class="btn btn-orange" href="inscription.html">Je m'inscris et je reçois mon Pack Fêtes</a>
+    </div>
+    <p class="marques">Marques et créateurs : blocs et sponsoring, <a id="contact-marques">contactez-nous</a></p>
+  </section>
+</main>
+
+<!-- 11. Pied de page -->
+<footer class="pied">
+  <nav>
+    <a href="reglement.html">Règlement</a>
+    <a href="cgv.html">CGV</a>
+    <a href="confidentialite.html">Confidentialité</a>
+  </nav>
+  <p>Emplacements sponsorisés : les vitrines et logos sont des liens publicitaires, vérifiés à la main avant publication.</p>
+  <p><b style="color:var(--muted)">Aucun gain en argent</b> : on joue pour la gloire, la visibilité et son pays.</p>
+  <a class="yt" data-lien="youtube" href="https://www.youtube.com/@LesZygos" target="_blank" rel="noopener">▶️ La chaîne Les Zygos</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script src="commun.js"></script>
+<script src="accueil.js"></script>
+</body>
+</html>
