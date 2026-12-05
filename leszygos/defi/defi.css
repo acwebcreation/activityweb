@@ -27,6 +27,7 @@ section{margin:34px 0}
 .top a.logo img{width:34px;height:auto}
 .top a.logo span{color:var(--orange)}
 .top .lien{color:var(--muted);font-size:14px;text-decoration:none}
+.top .liens{display:flex;gap:14px;align-items:center}
 
 /* Boutons : gros, lisibles d'une main */
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:14px 18px;border-radius:16px;border:2px solid transparent;
@@ -68,3 +69,27 @@ footer.pied .yt{display:inline-flex;align-items:center;gap:6px;margin-top:12px;c
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#fff;color:#111;font-weight:700;padding:12px 18px;border-radius:12px;
   box-shadow:0 8px 30px rgba(0,0,0,.4);transition:transform .25s;z-index:50;max-width:calc(100% - 32px);text-align:center}
 .toast.visible{transform:translateX(-50%) translateY(0)}
+
+/* Carte de la Guerre des pays (accueil, classement) */
+.direct{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.direct i{width:9px;height:9px;border-radius:50%;background:var(--faint)}
+.direct.actif i{background:#EF4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.carte-wrap{position:relative;background:#0b0b0b;border:2px solid var(--line);border-radius:var(--radius);padding:8px}
+#carte{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
+.bulle{position:absolute;pointer-events:none;background:#fff;color:#111;font-size:13px;font-weight:700;padding:6px 10px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.4);white-space:nowrap;transform:translate(-50%,-120%);z-index:3}
+.carte-wrap .vide{position:absolute;inset:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(17,17,17,.72);border-radius:12px}
+.carte-wrap .vide b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1.1;margin:8px 0}
+.legende{margin-top:12px;width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+.legende td{padding:6px 8px;background:var(--card)}
+.legende td:first-child{border-radius:10px 0 0 10px;width:1%}
+.legende td:last-child{border-radius:0 10px 10px 0;text-align:right;white-space:nowrap}
+.legende .pastille{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px}
+.legende .rang{color:var(--faint);font-weight:700;font-size:12px;margin-right:4px}
+.legende .pts{font-weight:700;font-variant-numeric:tabular-nums}
+.legende .pc{color:var(--muted);font-size:12px;margin-left:6px}
+/* Pays le plus malin */
+.malin{display:flex;gap:14px;align-items:center;border-color:var(--or)}
+.malin .ico{font-size:44px;line-height:1}
+.malin .titre{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--or);font-weight:700}
+.malin b{font-family:'Baloo 2',sans-serif;font-size:26px;line-height:1.1;display:block}

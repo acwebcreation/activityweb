@@ -1,10 +1,8 @@
 // stripe-webhook : reçoit les événements Stripe, crée le compte et le joueur (une seule fois),
 // puis envoie l'e-mail de bienvenue (Pack Fêtes + lien de connexion + parrainage).
-import { json, supabaseServeur, SITE_URL, formatJourHeure, lienParrainage } from '../_shared/http.ts';
+import { json, supabaseServeur, SITE_URL } from '../_shared/http.ts';
 import { verifierSignatureStripe, modeLive } from '../_shared/stripe.ts';
-import { emailBienvenue, envoyerBrevo } from '../_shared/email.ts';
-
-const PACK_VALIDITE = 60 * 60 * 24 * 30; // 30 jours
+import { envoyerBienvenue } from '../_shared/envois.ts';
 
 // deno-lint-ignore no-explicit-any
 type Objet = any;
@@ -78,43 +76,6 @@ async function traiterPaiement(eventId: string, cs: Objet) {
 
   // 3. E-mail de bienvenue (un échec n'annule jamais le paiement)
   await envoyerBienvenue(r.joueur_id, r.email_id, lien.data.properties?.action_link ?? null);
-}
-
-/** Construit et envoie l'e-mail de bienvenue. Réutilisable plus tard par l'admin (« renvoyer »). */
-export async function envoyerBienvenue(joueurId: string, emailId: number, lienMagique: string | null) {
-  const sb = supabaseServeur();
-  const { data: j, error } = await sb.from('joueurs')
-    .select('pseudo, email, code_parrainage, session_id, pays:pays_code (nom, drapeau), session:session_id (nom, debut, pack_path)')
-    .eq('id', joueurId).single();
-  if (error || !j) {
-    await sb.from('emails_envois').update({ statut: 'erreur', erreur: 'Joueur introuvable', maj_le: new Date().toISOString() }).eq('id', emailId);
-    return;
-  }
-  // deno-lint-ignore no-explicit-any
-  const jj = j as any;
-  let lienPack: string | null = null;
-  if (jj.session?.pack_path) {
-    const s = await sb.storage.from('packs').createSignedUrl(jj.session.pack_path, PACK_VALIDITE, { download: 'Pack-Fetes-des-Zygos.pdf' });
-    lienPack = s.data?.signedUrl ?? null;
-    if (s.error) console.error('lien pack', s.error.message);
-  }
-  const mail = emailBienvenue({
-    pseudo: jj.pseudo, paysNom: jj.pays?.nom ?? '', drapeau: jj.pays?.drapeau ?? '',
-    sessionNom: jj.session?.nom ?? 'Session', departTexte: jj.session ? formatJourHeure(new Date(jj.session.debut)) : '',
-    lienPack, lienConnexion: lienMagique ?? `${SITE_URL}compte.html`, lienCompte: `${SITE_URL}compte.html`,
-    lienParrainage: lienParrainage(jj.code_parrainage),
-  });
-  const res = await envoyerBrevo({ email: jj.email, name: jj.pseudo }, mail, ['defi-bienvenue']);
-  const { data: actuel } = await sb.from('emails_envois').select('tentatives').eq('id', emailId).single();
-  await sb.from('emails_envois').update({
-    statut: res.ok ? 'envoye' : 'erreur',
-    brevo_message_id: res.ok ? res.messageId : null,
-    erreur: res.ok ? null : res.erreur.slice(0, 500),
-    tentatives: ((actuel?.tentatives as number) ?? 0) + 1,
-    maj_le: new Date().toISOString(),
-  }).eq('id', emailId);
-  if (res.ok) await sb.from('joueurs').update({ pack_envoye_le: new Date().toISOString() }).eq('id', joueurId);
-  else console.error('e-mail bienvenue', res.erreur);
 }
 
 async function libererPseudo(cs: Objet) {

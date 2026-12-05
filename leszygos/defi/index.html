@@ -97,32 +97,9 @@
 
   /* Carte de la Guerre des pays */
   .guerre-entete{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .direct{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-  .direct i{width:9px;height:9px;border-radius:50%;background:var(--faint)}
-  .direct.actif i{background:#EF4444;box-shadow:0 0 0 0 rgba(239,68,68,.6);animation:pulse 1.6s infinite}
-  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(239,68,68,0)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
   .sponsor-jour{font-size:13px;color:var(--muted);margin:-4px 0 10px}
   .sponsor-jour a{color:var(--text);font-weight:700}
   .sponsor-jour img{display:inline-block;height:20px;width:auto;vertical-align:middle;margin-left:4px;border-radius:4px;background:#fff}
-  .carte-wrap{position:relative;background:#0b0b0b;border:2px solid var(--line);border-radius:var(--radius);padding:8px}
-  #carte{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}
-  .bulle{position:absolute;pointer-events:none;background:#fff;color:#111;font-size:13px;font-weight:700;padding:6px 10px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.4);white-space:nowrap;transform:translate(-50%,-120%);z-index:3}
-  .vide{position:absolute;inset:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;background:rgba(17,17,17,.72);border-radius:12px}
-  .vide b{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:26px;line-height:1.1;margin:8px 0}
-  .legende{margin-top:12px;width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px}
-  .legende td{padding:6px 8px;background:var(--card)}
-  .legende td:first-child{border-radius:10px 0 0 10px;width:1%}
-  .legende td:last-child{border-radius:0 10px 10px 0;text-align:right;white-space:nowrap}
-  .legende .pastille{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px}
-  .legende .rang{color:var(--faint);font-weight:700;font-size:12px;margin-right:4px}
-  .legende .pts{font-weight:700;font-variant-numeric:tabular-nums}
-  .legende .pc{color:var(--muted);font-size:12px;margin-left:6px}
-
-  /* Pays le plus malin */
-  .malin{display:flex;gap:14px;align-items:center;border-color:var(--or)}
-  .malin .ico{font-size:44px;line-height:1}
-  .malin .titre{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--or);font-weight:700}
-  .malin b{font-family:'Baloo 2',sans-serif;font-size:26px;line-height:1.1;display:block}
 
   /* Top 10 des vitrines */
   .vitrines{list-style:none;display:grid;gap:8px}
@@ -155,7 +132,7 @@
 
 <header class="top">
   <a class="logo" href="/leszygos/"><img src="/leszygos/mascotte.png" alt="">Les <span>Zygos</span></a>
-  <a class="lien" data-lien="youtube" href="https://www.youtube.com/@LesZygos" target="_blank" rel="noopener">▶ YouTube</a>
+  <nav class="liens"><a class="lien" href="classement.html">🏆 Classement</a><a class="lien" data-lien="youtube" href="https://www.youtube.com/@LesZygos" target="_blank" rel="noopener">▶ YouTube</a></nav>
 </header>
 
 <main>
@@ -323,6 +300,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
 <script src="commun.js"></script>
+<script src="carte.js"></script>
 <script src="accueil.js"></script>
 </body>
 </html>

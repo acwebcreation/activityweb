@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Classement – Le Défi Impossible des Zygos</title>
+<meta name="description" content="Le classement en direct du Défi Impossible des Zygos : les joueurs, la Guerre des pays et les villes les plus motivées.">
+<meta name="theme-color" content="#111111">
+<link rel="canonical" href="https://www.activityweb.be/leszygos/defi/classement.html">
+<link rel="icon" href="/leszygos/mascotte.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Le classement du Défi Impossible des Zygos 🏆">
+<meta property="og:description" content="Qui ira au bout des 10 niveaux ? Et quel pays gagnera la Guerre des pays ?">
+<meta property="og:image" content="https://www.activityweb.be/leszygos/defi/og-image.png">
+<meta property="og:url" content="https://www.activityweb.be/leszygos/defi/classement.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="defi.css">
+<style>
+  h1{font-size:clamp(32px,9vw,42px);text-align:center;margin:6px 0 4px}
+  .sous{text-align:center;color:var(--muted);margin-bottom:14px;font-size:14px}
+  .sessions{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+  .sessions button{background:var(--bg);color:var(--muted);border:2px solid var(--line);border-radius:999px;padding:6px 14px;font:600 13px 'Poppins',sans-serif;cursor:pointer}
+  .sessions button[aria-pressed="true"]{border-color:var(--orange);color:var(--text)}
+  .onglets{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--bg);padding:8px 0;margin-bottom:12px}
+  .onglets button{min-height:46px;background:var(--card);color:var(--muted);border:2px solid var(--line);border-radius:14px;font:700 15px 'Poppins',sans-serif;cursor:pointer}
+  .onglets button[aria-selected="true"]{background:var(--orange);color:#111;border-color:var(--orange)}
+  .barre-direct{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .bandeau{border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px;background:#10233a;border:2px solid var(--blue);text-align:center}
+  .bandeau b{display:block;font-family:'Baloo 2',sans-serif;font-size:21px;line-height:1.15;margin-bottom:2px}
+  .sponsorise{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:700;margin:4px 0 8px}
+
+  /* Podium */
+  .podium{display:grid;gap:10px;margin-bottom:18px}
+  .podium .p{position:relative;background:linear-gradient(160deg,#2a1608,#1b1b1b 70%);border:2px solid var(--line);border-radius:var(--radius);padding:14px 14px 14px 64px}
+  .podium .p.r1{border-color:var(--or);background:linear-gradient(160deg,#3a2c05,#1b1b1b 70%)}
+  .podium .p.r2{border-color:#cfd6de}
+  .podium .p.r3{border-color:#d08a4e}
+  .podium .med{position:absolute;left:12px;top:12px;font-size:40px;line-height:1}
+  .podium .nom{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;line-height:1.1;overflow-wrap:anywhere}
+  .podium .det{font-size:13px;color:var(--muted)}
+  .podium .score{display:flex;gap:14px;margin-top:6px;font-size:14px}
+  .podium .score b{font-family:'Baloo 2',sans-serif;font-size:22px;color:var(--orange)}
+
+  /* Listes de joueurs */
+  .joueurs{list-style:none;display:grid;gap:6px}
+  .joueurs li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+  .joueurs .rg{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;color:var(--faint);text-align:center}
+  .joueurs .qui{min-width:0}
+  .joueurs .qui b{display:block;overflow-wrap:anywhere;line-height:1.25}
+  .joueurs .qui small{color:var(--muted);font-size:12.5px}
+  .joueurs .sc{text-align:right;white-space:nowrap}
+  .joueurs .sc b{display:block;font-family:'Baloo 2',sans-serif;font-size:20px;line-height:1;color:var(--orange)}
+  .joueurs .sc small{color:var(--muted);font-size:12px}
+  .joueurs .sc.attente small{font-style:italic}
+  .vitrine{grid-column:2 / -1;display:flex;gap:8px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:10px;padding:7px 10px;font-size:13.5px}
+  .vitrine span{min-width:0;overflow-wrap:anywhere}
+  .vitrine a{flex-shrink:0;color:var(--blue);font-weight:700;text-decoration:none;font-size:13px}
+  .vitrine em{font-style:normal;font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;margin-right:6px}
+  h2{font-size:24px;margin:22px 0 10px}
+  .recherche{display:flex;gap:8px;margin-bottom:10px}
+  .recherche input{flex:1;min-height:48px;padding:10px 14px;background:var(--card);color:var(--text);border:2px solid #3a3a3a;border-radius:14px;font:500 16px 'Poppins',sans-serif}
+  .recherche input:focus{outline:none;border-color:var(--orange)}
+  .pages{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}
+  .pages button{min-height:44px;padding:0 16px;background:var(--card);color:var(--text);border:2px solid var(--line);border-radius:12px;font:700 15px 'Poppins',sans-serif;cursor:pointer}
+  .pages button[disabled]{opacity:.35;cursor:default}
+  .vide-liste{text-align:center;color:var(--muted);background:var(--card);border-radius:14px;padding:20px}
+
+  /* Tableaux pays / villes */
+  .tableau{width:100%;border-collapse:separate;border-spacing:0 6px;font-size:14px}
+  .tableau th{font-size:11.5px;color:var(--faint);font-weight:700;text-transform:uppercase;letter-spacing:.05em;text-align:right;padding:0 6px}
+  .tableau th:nth-child(-n+2){text-align:left}
+  .tableau td{background:var(--card);padding:9px 6px;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tableau td:first-child{border-radius:10px 0 0 10px;text-align:center;color:var(--faint);font-weight:800;width:1%}
+  .tableau td:nth-child(2){text-align:left;white-space:normal;font-weight:600}
+  .tableau td:last-child{border-radius:0 10px 10px 0}
+  .tableau .pastille{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .tableau .cache{display:none}
+  @media (min-width:480px){.tableau .cache{display:table-cell}}
+  .malin{display:flex;gap:14px;align-items:center;border-color:var(--or);margin-top:14px}
+  .palmares{list-style:none;display:grid;gap:8px}
+  .palmares li{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><img src="/leszygos/mascotte.png" alt="">Les <span>Zygos</span></a>
+  <nav class="liens"><a class="lien" href="./">Le défi</a><a class="lien" href="compte.html">Mon espace</a></nav>
+</header>
+
+<main>
+  <h1>Le <span>classement</span></h1>
+  <p class="sous" id="sous">Mis à jour en direct</p>
+  <div class="sessions" id="sessions" hidden></div>
+
+  <nav class="onglets" role="tablist">
+    <button role="tab" id="t-joueurs" data-onglet="joueurs" aria-selected="true">Joueurs</button>
+    <button role="tab" id="t-pays" data-onglet="pays" aria-selected="false">Pays</button>
+    <button role="tab" id="t-villes" data-onglet="villes" aria-selected="false">Villes</button>
+  </nav>
+  <div class="barre-direct"><span class="direct" id="direct"><i></i><span id="direct-txt">Direct</span></span><span class="petit muted" id="maj"></span></div>
+
+  <!-- Joueurs -->
+  <section data-panneau="joueurs" style="margin-top:0">
+    <div class="bandeau" id="avant-depart" hidden><b id="avant-titre">Le classement démarre le 14 décembre à 12 h</b>En attendant, voici les inscrits, par ordre d'inscription.</div>
+    <p class="sponsorise">Emplacements sponsorisés : les liens sous les pseudos sont les vitrines des joueurs.</p>
+    <div class="podium" id="podium" hidden></div>
+    <div id="bloc-top10" hidden>
+      <h2>Top <span>10</span></h2>
+      <ol class="joueurs" id="top10"></ol>
+    </div>
+    <h2 id="titre-liste">Tous les <span>joueurs</span></h2>
+    <div class="recherche"><input type="search" id="recherche" placeholder="🔍 Chercher un pseudo" autocomplete="off" aria-label="Chercher un pseudo"></div>
+    <ol class="joueurs" id="liste"></ol>
+    <div class="pages" id="pages" hidden>
+      <button id="prec" aria-label="Page précédente">←</button>
+      <span class="petit muted" id="page-txt"></span>
+      <button id="suiv" aria-label="Page suivante">→</button>
+    </div>
+  </section>
+
+  <!-- Pays -->
+  <section data-panneau="pays" hidden style="margin-top:0">
+    <div class="carte-wrap" id="carte-wrap">
+      <canvas id="carte" role="img" aria-label="Carte de la Guerre des pays : 1 000 cases réparties entre les pays selon leurs points"></canvas>
+      <div class="bulle" id="bulle" hidden></div>
+      <div class="vide" id="carte-vide" hidden>
+        <span style="font-size:42px">🚩</span>
+        <b>Aucun drapeau planté pour l'instant</b>
+        <span class="muted petit">Chaque inscription rapporte 10 points à son pays.</span>
+      </div>
+    </div>
+    <p class="petit muted" style="margin-top:8px">10 points par inscription + 1 point par niveau atteint. Plus de points = plus de territoire.</p>
+    <div class="carte malin" id="malin" hidden>
+      <span style="font-size:44px;line-height:1">👑</span>
+      <div><div class="petit" style="letter-spacing:.12em;text-transform:uppercase;color:var(--or);font-weight:700">Pays le plus malin</div>
+        <b class="baloo" style="font-size:24px;display:block" id="malin-nom"></b><span class="petit muted" id="malin-detail"></span></div>
+    </div>
+    <p class="petit muted centre" id="malin-attente" style="margin-top:12px">👑 Le titre « Pays le plus malin » apparaîtra dès qu'un pays aura au moins 10 joueurs ayant terminé leur partie.</p>
+    <table class="tableau" style="margin-top:10px">
+      <thead><tr><th>#</th><th>Pays</th><th>Points</th><th>Territoire</th><th class="cache">Inscrits</th><th class="cache">Niv. moyen</th></tr></thead>
+      <tbody id="table-pays"></tbody>
+    </table>
+  </section>
+
+  <!-- Villes -->
+  <section data-panneau="villes" hidden style="margin-top:0">
+    <p class="petit muted" style="margin-bottom:6px">Les villes qui comptent le plus d'inscrits.</p>
+    <table class="tableau">
+      <thead><tr><th>#</th><th>Ville</th><th>Inscrits</th><th class="cache">Niv. moyen</th></tr></thead>
+      <tbody id="table-villes"></tbody>
+    </table>
+    <p class="vide-liste" id="villes-vide" hidden>Aucune ville pour l'instant.</p>
+  </section>
+
+  <section>
+    <h2>Le <span>palmarès</span></h2>
+    <ul class="palmares" id="palmares"></ul>
+    <p class="petit muted centre" id="palmares-vide">Le palmarès se remplira à la fin de chaque session : pays vainqueur, pays le plus malin et champion.</p>
+  </section>
+
+  <a class="btn btn-orange" href="inscription.html">Je m'inscris et je défends mon pays</a>
+</main>
+
+<footer class="pied">
+  <nav><a href="./">Accueil</a><a href="reglement.html">Règlement</a><a href="cgv.html">CGV</a><a href="confidentialite.html">Confidentialité</a></nav>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="commun.js"></script>
+<script src="carte.js"></script>
+<script src="classement.js"></script>
+</body>
+</html>

@@ -45,7 +45,7 @@
     if (!session) { montrer('connexion'); return; }
     if (rendu) return; rendu = true;
     const { data, error } = await sb.from('joueurs')
-      .select('id, pseudo, ville, session_id, code_parrainage, pays_code, pays:pays_code (nom, drapeau), session:session_id (id, nom, debut, fin)')
+      .select('id, pseudo, ville, session_id, code_parrainage, pays_code, pays:pays_code (nom, drapeau), session:session_id (id, nom, debut, fin, pack_nom)')
       .eq('statut_paiement', 'paye').order('session_id', { ascending: false });
     if (error) { console.warn(error); rendu = false; montrer('connexion'); etat('email-etat', 'Impossible de charger ton espace. Réessaie.', 'ko'); return; }
     participations = (data || []).map(p => Object.assign(p, { debut: new Date(p.session.debut), fin: new Date(p.session.fin) }));
@@ -86,6 +86,10 @@
     jouer.hidden = now < p.debut || now > p.fin;
     chargerPartie(p);
 
+    const nomPack = p.session.pack_nom || 'Pack Fêtes';
+    $('pack-titre').textContent = `Ton ${nomPack}`;
+    $('pack').textContent = `🎁 Télécharger mon ${nomPack}`;
+    etat('pack-etat', '');
     const lien = `${D.C.siteUrl}?ref=${encodeURIComponent(p.code_parrainage)}`;
     $('ref').value = lien;
     $('apercu-nom').textContent = `${p.pays ? p.pays.drapeau : ''} ${p.pseudo}`;
@@ -118,7 +122,7 @@
   $('pack').addEventListener('click', async () => {
     const b = $('pack'); b.disabled = true; b.textContent = 'Préparation du lien…'; etat('pack-etat', '');
     const r = await D.appeler('get-pack', { joueur_id: courante.id });
-    b.disabled = false; b.textContent = '🎁 Télécharger mon Pack Fêtes';
+    b.disabled = false; b.textContent = `🎁 Télécharger mon ${courante.session.pack_nom || 'Pack Fêtes'}`;
     if (r.ok && r.data.url) { location.href = r.data.url; return; }
     etat('pack-etat', (r.data && r.data.erreur) || 'Téléchargement impossible pour le moment.', 'ko');
   });

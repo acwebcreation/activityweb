@@ -28,7 +28,11 @@
     $('pseudo').textContent = d.pseudo;
     $('doublon').hidden = !d.doublon;
     const pack = $('pack');
-    if (d.lien_pack) { pack.href = d.lien_pack; } else { pack.href = 'compte.html'; pack.textContent = '🎁 Récupérer mon Pack Fêtes dans mon espace'; }
+    const nomPack = d.pack_nom || 'Pack Fêtes';
+    if (d.lien_pack) { pack.href = d.lien_pack; pack.textContent = `🎁 Télécharger mon ${nomPack}`; }
+    else if (d.pack_annonce) { pack.hidden = true; $('pack-note').textContent = `📅 ${d.pack_annonce} Tu le recevras par e-mail dès sa sortie.`; }
+    else { pack.href = 'compte.html'; pack.textContent = `🎁 Récupérer mon ${nomPack} dans mon espace`; }
+    if (nomPack !== 'Pack Fêtes' && d.lien_pack) $('pack-note').textContent = 'Ce lien est valable 7 jours, ensuite retrouve-le dans ton espace.';
     const debut = d.session && d.session.debut ? new Date(d.session.debut) : null;
     $('session').textContent = d.session ? `Tu joues la ${d.session.nom.toLowerCase()} : départ le ${debut ? D.formatJourHeure(debut) : d.session.depart_texte} (heure de Bruxelles)` : '';
     $('drapeau').textContent = d.pays.drapeau || '🚩';

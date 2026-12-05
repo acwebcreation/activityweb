@@ -68,3 +68,20 @@ Deno.test('e-mail de bienvenue : contenu et échappement', () => {
   assert(m.html.includes('#FF7A1A') && m.html.includes('TVA non applicable') && m.html.includes('?ref=ABCD2345'));
   assert(m.texte.includes('lundi 14 décembre à 12 h'));
 });
+
+Deno.test('e-mails : pack déposé, pack annoncé, refus de vitrine', async () => {
+  const { emailBienvenue, emailVitrineRefusee, emailPack } = await import('../_shared/email.ts');
+  const base = { pseudo: 'Zoé <b>', paysNom: 'Belgique', drapeau: '🇧🇪', sessionNom: 'Session 1', departTexte: 'lundi 14 décembre à 12 h',
+    lienConnexion: 'https://x/c', lienCompte: 'https://x/compte', lienParrainage: 'https://x/?ref=AB12CD' };
+  const s1 = emailBienvenue({ ...base, lienPack: 'https://x/pack.pdf', packNom: 'Pack Fêtes', packDescription: 'Une soirée de jeux' });
+  if (s1.sujet !== '🎁 Ton Pack Fêtes est là (et ton pays te remercie)') throw new Error('sujet session 1 : ' + s1.sujet);
+  if (!s1.html.includes('PDF de 144 pages') || !s1.html.includes('https://x/pack.pdf') || s1.html.includes('<b>,')) throw new Error('html session 1');
+  if (s1.html.includes('Zoé <b>')) throw new Error('pseudo non échappé');
+  const s2 = emailBienvenue({ ...base, sessionNom: 'Session 2', lienPack: null, packNom: 'Pack Nouvel An', packAnnonce: 'Ton Pack Nouvel An arrive le 21 décembre.' });
+  if (!s2.sujet.startsWith('🎉 Bienvenue') || !s2.html.includes('arrive le 21 décembre') || s2.html.includes('Télécharger mon')) throw new Error('session 2');
+  if (!s2.texte.includes('arrive le 21 décembre')) throw new Error('texte session 2');
+  const r = emailVitrineRefusee({ pseudo: 'Zoé', motif: 'Lien cassé', lienCompte: 'https://x/compte' });
+  if (!r.html.includes('Lien cassé') || !r.html.includes('remboursement') || !r.texte.includes('rembours')) throw new Error('refus');
+  const p = emailPack({ pseudo: 'Zoé', packNom: 'Pack Nouvel An', lienPack: 'https://x/p.pdf', lienCompte: 'https://x/compte' });
+  if (!p.sujet.includes('Pack Nouvel An') || !p.html.includes('https://x/p.pdf')) throw new Error('pack');
+});

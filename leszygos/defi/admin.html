@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Admin – Défi Zygos</title>
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/leszygos/mascotte.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="defi.css">
+<style>
+  main{max-width:980px}
+  .top{max-width:980px}
+  h1{font-size:30px;margin:6px 0 14px}
+  input[type=text],input[type=email],input[type=search],input[type=datetime-local],select,textarea{width:100%;min-height:46px;padding:10px 12px;background:var(--card);color:var(--text);
+    border:2px solid #3a3a3a;border-radius:12px;font:500 15px 'Poppins',sans-serif;color-scheme:dark}
+  textarea{min-height:70px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--orange)}
+  label.champ{display:grid;gap:4px;font-weight:600;font-size:13px;color:var(--muted)}
+  .btn{min-height:44px;font-size:15px;padding:8px 14px;border-radius:12px;width:auto;display:inline-flex}
+  .btn-orange{box-shadow:0 4px 0 var(--orange-fonce)}
+  .btn + .btn{margin-top:0}
+  .btn-ok{background:var(--ok);color:#06210f}
+  .btn-ko{background:transparent;color:#ff8a8a;border-color:#7a2a2a}
+  .btn-petit{min-height:36px;font-size:13px;padding:6px 10px}
+  .btn[disabled]{opacity:.5;cursor:wait}
+  .onglets{display:flex;gap:6px;overflow-x:auto;border-bottom:2px solid var(--line);margin-bottom:16px;scrollbar-width:none}
+  .onglets button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:700 15px 'Poppins',sans-serif;padding:10px 12px;cursor:pointer;white-space:nowrap;margin-bottom:-2px}
+  .onglets button[aria-selected="true"]{color:var(--text);border-bottom-color:var(--orange)}
+  .badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--orange);color:#111;font-size:12px;font-weight:800;margin-left:4px}
+  .badge.zero{background:var(--card2);color:var(--muted)}
+  .liste{display:grid;gap:12px}
+  .item{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px}
+  .item.suspect{border-color:#b45309}
+  .item .tete{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .item .tete b{font-size:17px}
+  .item .lien{display:block;margin:8px 0 4px;color:var(--blue);word-break:break-all;font-weight:600}
+  .item .accroche{font-size:15px;background:var(--bg);border-radius:10px;padding:8px 10px;margin:6px 0}
+  .alertes{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+  .alertes span{background:#3a2a10;color:var(--or);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700}
+  .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+  .refus{display:grid;gap:8px;margin-top:10px;background:var(--bg);border-radius:12px;padding:10px}
+  .muted{color:var(--muted)} .petit{font-size:13px}
+  .etat{font-size:13px;font-weight:600;min-height:18px}
+  .etat.ok{color:var(--ok)} .etat.ko{color:#ff8a8a}
+  .statut{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px}
+  .s-paye{background:#0f2f1b;color:var(--ok)} .s-rembourse{background:#3a1212;color:#ff8a8a} .s-en_attente{background:#3a2a10;color:var(--or)}
+  .grille-stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+  .grille-stats div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px}
+  .grille-stats b{display:block;font-family:'Baloo 2',sans-serif;font-size:28px;line-height:1.1}
+  .grille-stats span{font-size:12.5px;color:var(--muted)}
+  .histo{display:flex;align-items:flex-end;gap:3px;height:140px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 10px 24px;position:relative;overflow-x:auto}
+  .histo i{flex:1 0 10px;background:var(--orange);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+  .histo i.vide{background:var(--card2)}
+  .histo i span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--faint);font-style:normal;white-space:nowrap}
+  .barres-pays{display:grid;gap:6px}
+  .barres-pays div{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;font-size:14px}
+  .barres-pays .piste{height:12px;background:var(--card2);border-radius:999px;overflow:hidden}
+  .barres-pays .piste i{display:block;height:100%;background:var(--blue)}
+  .form-session{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+  .form-session .large{grid-column:1/-1}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  h2{font-size:22px;margin:22px 0 10px}
+  .boite{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;max-width:440px;margin:30px auto}
+  .vide{color:var(--muted);text-align:center;padding:24px;background:var(--card);border-radius:14px}
+  .ligne-joueur .actions{margin-top:8px}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="logo" style="font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px">Admin <span style="color:var(--orange)">Défi</span></span>
+  <button class="lien" id="deconnexion" hidden style="background:none;border:0;cursor:pointer;color:var(--muted)">Se déconnecter</button>
+</header>
+<main>
+  <section id="chargement"><p class="muted" style="text-align:center;margin-top:40px">Vérification…</p></section>
+
+  <section id="connexion" hidden>
+    <div class="boite">
+      <h1>Connexion admin</h1>
+      <form id="form-connexion" novalidate style="display:grid;gap:10px">
+        <label class="champ">E-mail<input type="email" id="email" autocomplete="email" required></label>
+        <button class="btn btn-orange" type="submit" id="envoyer-lien">Recevoir mon lien</button>
+        <p class="etat" id="connexion-etat"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="refuse" hidden>
+    <div class="boite" style="text-align:center"><h1>Accès refusé</h1><p class="muted">Ce compte n'a pas accès à cette page.</p></div>
+  </section>
+
+  <section id="admin" hidden>
+    <nav class="onglets" role="tablist">
+      <button role="tab" data-onglet="vitrines" aria-selected="true">Vitrines à valider <span class="badge zero" id="compteur-vitrines">0</span></button>
+      <button role="tab" data-onglet="joueurs" aria-selected="false">Joueurs</button>
+      <button role="tab" data-onglet="stats" aria-selected="false">Statistiques</button>
+      <button role="tab" data-onglet="sessions" aria-selected="false">Sessions</button>
+    </nav>
+
+    <!-- Vitrines -->
+    <div data-panneau="vitrines">
+      <div class="actions" style="margin:0 0 12px">
+        <select id="filtre-vitrines" style="width:auto">
+          <option value="en_attente">En attente (la plus ancienne d'abord)</option>
+          <option value="validee">Validées</option>
+          <option value="refusee">Refusées</option>
+        </select>
+        <button class="btn btn-contour btn-petit" id="rafraichir-vitrines">↻ Actualiser</button>
+      </div>
+      <div class="liste" id="liste-vitrines"></div>
+    </div>
+
+    <!-- Joueurs -->
+    <div data-panneau="joueurs" hidden>
+      <input type="search" id="recherche" placeholder="Rechercher un pseudo ou un e-mail…" autocomplete="off">
+      <p class="petit muted" id="nb-joueurs" style="margin:8px 0"></p>
+      <div class="liste" id="liste-joueurs"></div>
+      <h2>E-mails en échec</h2>
+      <div class="liste" id="liste-emails"></div>
+    </div>
+
+    <!-- Statistiques -->
+    <div data-panneau="stats" hidden>
+      <div class="actions" style="margin:0 0 12px">
+        <select id="stats-session" style="width:auto"><option value="">Toutes les sessions</option></select>
+      </div>
+      <div class="grille-stats" id="grille-stats"></div>
+      <h2>Inscrits payés par jour</h2>
+      <div class="histo" id="histo"></div>
+      <h2>Par pays</h2>
+      <div class="barres-pays" id="barres-pays"></div>
+    </div>
+
+    <!-- Sessions -->
+    <div data-panneau="sessions" hidden>
+      <p class="petit muted">Toutes les heures sont en <b>heure de Bruxelles</b>.</p>
+      <div class="liste" id="liste-sessions"></div>
+      <h2>Journal des actions</h2>
+      <div id="journal"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="commun.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
