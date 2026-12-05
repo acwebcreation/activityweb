@@ -52,7 +52,7 @@ export function emailBienvenue(d: DonneesBienvenue) {
 
 <tr><td style="padding:18px 24px 6px">
   <h2 style="margin:0 0 6px;font-size:19px;color:#111111">2. Ta partie : ${echapper(d.sessionNom)}</h2>
-  <p style="margin:0;font-size:15px;line-height:1.5">Départ le <b>${echapper(d.departTexte)}</b> (heure de Bruxelles). Ensuite, tu as 7 jours pour jouer quand tu veux : 10 niveaux, 3 vies, <b>une seule tentative</b>. Échauffe tes neurones.</p>
+  <p style="margin:0;font-size:15px;line-height:1.5">Départ le <b>${echapper(d.departTexte)}</b> (heure de Bruxelles). Ensuite, tu as 7 jours pour jouer quand tu veux : 10 niveaux, 3 questions par niveau, 3 vies, <b>une seule tentative</b> (environ 10 minutes). Échauffe tes neurones.</p>
   <p style="margin:10px 0 0;font-size:15px;line-height:1.5">Et bonne nouvelle : <b>${echapper(d.drapeau)} ${echapper(d.paysNom)} vient de gagner 10 points</b> dans la Guerre des pays grâce à toi.</p>
 </td></tr>
 
@@ -86,7 +86,7 @@ export function emailBienvenue(d: DonneesBienvenue) {
 ${d.lienPack ? `Télécharge-le ici (lien valable 30 jours) : ${d.lienPack}` : `Télécharge-le depuis ton espace : ${d.lienCompte}`}
 
 2. TA PARTIE : ${d.sessionNom}
-Départ le ${d.departTexte} (heure de Bruxelles). Ensuite, 7 jours pour jouer quand tu veux : 10 niveaux, 3 vies, une seule tentative.
+Départ le ${d.departTexte} (heure de Bruxelles). Ensuite, 7 jours pour jouer quand tu veux : 10 niveaux, 3 questions par niveau, 3 vies, une seule tentative (environ 10 minutes).
 ${d.drapeau} ${d.paysNom} vient de gagner 10 points grâce à toi !
 
 3. TON ESPACE JOUEUR (lien de connexion valable 24 h)

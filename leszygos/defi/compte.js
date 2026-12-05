@@ -79,13 +79,32 @@
 
     $('partie-texte').textContent = now < p.debut
       ? `Ta partie s'ouvrira le ${D.formatJourHeure(p.debut)}`
-      : now <= p.fin ? 'Ta partie arrive très bientôt ici !' : 'Cette session est terminée.';
+      : now <= p.fin ? 'C\'est l\'heure : ta partie t\'attend !' : 'Cette session est terminée.';
+    const jouer = $('jouer');
+    jouer.href = `jeu.html?j=${encodeURIComponent(p.id)}`;
+    jouer.textContent = '🧠 Jouer ma partie';
+    jouer.hidden = now < p.debut || now > p.fin;
+    chargerPartie(p);
 
     const lien = `${D.C.siteUrl}?ref=${encodeURIComponent(p.code_parrainage)}`;
     $('ref').value = lien;
     $('apercu-nom').textContent = `${p.pays ? p.pays.drapeau : ''} ${p.pseudo}`;
     chargerFilleuls();
     chargerVitrine();
+  }
+
+  // Partie déjà commencée ou terminée : on adapte le bouton
+  async function chargerPartie(p) {
+    const { data } = await sb.from('parties').select('niveau_atteint, fin_le').eq('joueur_id', p.id).maybeSingle();
+    if (!data || courante !== p) return;
+    const jouer = $('jouer');
+    if (data.fin_le) {
+      $('partie-texte').textContent = `Partie terminée : niveau ${data.niveau_atteint}/10 atteint 🎉`;
+      jouer.textContent = '🏅 Voir mon résultat'; jouer.hidden = false;
+    } else if (new Date() <= p.fin) {
+      $('partie-texte').textContent = `Partie en cours : niveau ${data.niveau_atteint}/10 atteint`;
+      jouer.textContent = '▶️ Reprendre ma partie'; jouer.hidden = false;
+    }
   }
 
   async function chargerFilleuls() {

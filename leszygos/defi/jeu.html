@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ma partie – Le Défi Impossible des Zygos</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="/leszygos/mascotte.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="defi.css">
+<style>
+  main{padding-top:10px}
+  h1{font-size:clamp(30px,8.5vw,40px);margin:8px 0 8px;text-align:center}
+  .sous{color:var(--muted);text-align:center;margin-bottom:16px}
+  .ecran{animation:entre .25s ease-out}
+  @keyframes entre{from{opacity:0;transform:translateY(8px)}}
+  .regles{display:grid;gap:10px;margin:14px 0 18px}
+  .regles li{list-style:none;display:flex;gap:12px;align-items:flex-start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+  .regles li span:first-child{font-size:22px;line-height:1.2}
+  .confirmer{background:#2a1608;border:2px solid var(--orange);border-radius:var(--radius);padding:16px;margin-top:14px;text-align:center}
+  .confirmer p{margin-bottom:12px}
+
+  /* Barre du jeu */
+  .hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+  .hud .niv{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:24px;line-height:1}
+  .hud .niv small{font-size:15px;color:var(--muted)}
+  .vies{font-size:24px;letter-spacing:2px;white-space:nowrap}
+  .vies .perdue{filter:grayscale(1);opacity:.25}
+  .vies.choc{animation:choc .5s}
+  @keyframes choc{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+  .progression{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:6px}
+  .progression i{height:8px;border-radius:3px;background:var(--card2)}
+  .progression i.fait{background:var(--orange)}
+  .progression i.ici{background:var(--blue)}
+  .meta{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:14px}
+
+  /* Chrono */
+  .chrono{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .chrono .barre{flex:1;height:14px;border-radius:999px;background:var(--card2);overflow:hidden}
+  .chrono .barre i{display:block;height:100%;width:100%;background:var(--ok);border-radius:999px;transform-origin:left;transition:background .3s}
+  .chrono .barre i.moyen{background:var(--or)} .chrono .barre i.urgent{background:var(--ko)}
+  .chrono b{font-family:'Baloo 2',sans-serif;font-size:30px;min-width:52px;text-align:right;font-variant-numeric:tabular-nums;line-height:1}
+  .chrono b.urgent{color:var(--ko)}
+
+  .enonce{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:clamp(21px,5.6vw,26px);line-height:1.25;margin-bottom:16px}
+  .choix{display:grid;gap:10px}
+  .choix button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 14px;text-align:left;background:var(--card);color:var(--text);
+    border:2px solid #3a3a3a;border-radius:16px;font:600 17px/1.3 'Poppins',sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .choix button .l{flex-shrink:0;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--card2);font-weight:800;color:var(--orange)}
+  .choix button:active{transform:scale(.99)}
+  .choix button:disabled{cursor:default}
+  .choix button.choisi{border-color:var(--blue)}
+  .choix button.bon{border-color:var(--ok);background:#0f2f1b}
+  .choix button.faux{border-color:var(--ko);background:#3a1212}
+  .choix.fige button:not(.choisi):not(.bon):not(.faux){opacity:.45}
+
+  /* Mémorisation */
+  .memo{text-align:center;background:linear-gradient(160deg,#10233a,#1b1b1b 70%);border:2px solid var(--blue);border-radius:var(--radius);padding:22px 16px}
+  .memo .t{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);font-weight:800}
+  .memo .texte{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:clamp(26px,7.5vw,38px);line-height:1.2;margin:16px 0;overflow-wrap:anywhere}
+  .memo .reste{font-family:'Baloo 2',sans-serif;font-size:56px;font-weight:800;line-height:1;color:var(--orange)}
+
+  /* Verdict */
+  .verdict{text-align:center;margin-top:16px;padding:16px;border-radius:var(--radius);border:2px solid var(--line);background:var(--card)}
+  .verdict .gros{font-size:44px;line-height:1}
+  .verdict b{display:block;font-family:'Baloo 2',sans-serif;font-size:26px;line-height:1.15;margin:6px 0 4px}
+  .verdict.ok{border-color:var(--ok)} .verdict.ko{border-color:var(--ko)}
+  .verdict .niveau{margin-top:10px;background:#2a1608;border-radius:12px;padding:10px;font-weight:700;color:var(--or)}
+  .verdict .btn{margin-top:14px}
+
+  /* Résultat */
+  .resultat{text-align:center}
+  .medaille{font-size:84px;line-height:1;margin:8px 0 4px}
+  .niveau-final{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:64px;line-height:1;color:var(--orange)}
+  .niveau-final small{font-size:28px;color:var(--muted)}
+  .certif{display:inline-block;margin:10px 0 16px;padding:6px 16px;border-radius:999px;font-weight:800;border:2px solid currentColor}
+  .certif.bronze{color:#d08a4e} .certif.argent{color:#cfd6de} .certif.or{color:var(--or)} .certif.legende{color:var(--orange)} .certif.aucun{color:var(--muted)}
+  .chiffres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+  .chiffres div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 6px}
+  .chiffres b{display:block;font-family:'Baloo 2',sans-serif;font-size:24px;line-height:1.1}
+  .chiffres span{font-size:12px;color:var(--muted)}
+  .alerte{background:#3a1212;border:2px solid var(--ko);border-radius:14px;padding:12px 14px;margin:12px 0;font-size:14px;text-align:center}
+  .reseau{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:#3a1212;border:2px solid var(--ko);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:600;z-index:10;white-space:nowrap}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./"><img src="/leszygos/mascotte.png" alt="">Les <span>Zygos</span></a>
+  <a class="lien" href="compte.html" id="lien-espace">Mon espace</a>
+</header>
+
+<main>
+  <!-- Chargement -->
+  <section class="ecran centre" id="chargement"><p class="muted" style="margin-top:40px">Chargement de ta partie…</p></section>
+
+  <!-- Pas connecté / pas de partie possible -->
+  <section class="ecran centre" id="message" hidden>
+    <img class="mascotte" src="/leszygos/mascotte.png" alt="" style="margin-top:20px">
+    <h1 id="message-titre"></h1>
+    <p class="sous" id="message-texte"></p>
+    <a class="btn btn-orange" id="message-bouton" href="compte.html">Aller à mon espace</a>
+  </section>
+
+  <!-- Avant de commencer -->
+  <section class="ecran" id="intro" hidden>
+    <h1>Prêt pour le <span>Défi Impossible</span> ?</h1>
+    <p class="sous">Lis bien, tu n'auras qu'une seule chance.</p>
+    <ul class="regles">
+      <li><span>🧗</span><span><b>10 niveaux, 3 questions par niveau.</b> Un niveau est atteint quand ses 3 questions sont passées.</span></li>
+      <li><span>❤️</span><span><b>3 vies pour toute la partie.</b> Une mauvaise réponse ou un temps écoulé = une vie en moins.</span></li>
+      <li><span>⏱️</span><span><b>Un chrono par question</b>, de 20 secondes au début à 45 secondes à la fin. Environ 10 minutes en tout.</span></li>
+      <li><span>🧠</span><span><b>Questions de mémoire :</b> un texte s'affiche quelques secondes, puis disparaît. Le chrono démarre après.</span></li>
+      <li><span>🎯</span><span><b>Une seule tentative.</b> Une fois lancée, ta partie ne s'arrête plus, même si tu quittes la page.</span></li>
+    </ul>
+    <p class="petit muted centre" style="margin-bottom:14px">Installe-toi au calme, avec une bonne connexion. On ne te dira jamais la bonne réponse : pas de triche possible pour les copains 😉</p>
+    <button class="btn btn-orange" id="pret">Je suis prêt</button>
+    <div class="confirmer" id="confirmer" hidden>
+      <p><b>Dernière chance de reculer !</b><br>Dès que tu appuies, le chrono de la première question démarre.</p>
+      <button class="btn btn-orange" id="commencer">🚀 Lancer ma partie</button>
+      <button class="btn btn-contour" id="annuler">Pas maintenant</button>
+    </div>
+    <p class="alerte" id="intro-erreur" hidden></p>
+  </section>
+
+  <!-- Partie -->
+  <section class="ecran" id="jeu" hidden>
+    <div class="hud">
+      <span class="niv">Niveau <span id="niveau">1</span><small>/10</small></span>
+      <span class="vies" id="vies" aria-label="Vies restantes"></span>
+    </div>
+    <div class="progression" id="progression" aria-hidden="true"></div>
+    <div class="meta"><span id="numero">Question 1/30</span><span id="theme"></span></div>
+
+    <!-- Question prête (après un rechargement ou entre deux questions) -->
+    <div id="prete" hidden class="centre" style="margin-top:20px">
+      <p class="muted" id="prete-texte">Question suivante</p>
+      <button class="btn btn-orange" id="suivante-prete" style="margin-top:14px">Afficher la question</button>
+    </div>
+
+    <!-- Mémorisation -->
+    <div class="memo" id="memo" hidden>
+      <div class="t">🧠 Mémorise bien !</div>
+      <div class="texte" id="memo-texte"></div>
+      <div class="reste" id="memo-reste">5</div>
+      <p class="petit muted" style="margin-top:6px">Le texte va disparaître, puis la question s'affichera.</p>
+    </div>
+
+    <!-- Question -->
+    <div id="question" hidden>
+      <div class="chrono"><div class="barre"><i id="barre"></i></div><b id="secondes">20</b></div>
+      <p class="enonce" id="enonce"></p>
+      <div class="choix" id="choix"></div>
+    </div>
+
+    <div class="verdict" id="verdict" hidden aria-live="assertive">
+      <div class="gros" id="verdict-emoji"></div>
+      <b id="verdict-titre"></b>
+      <span class="muted" id="verdict-texte"></span>
+      <div class="niveau" id="verdict-niveau" hidden></div>
+      <button class="btn btn-orange" id="suivante">Question suivante →</button>
+    </div>
+  </section>
+
+  <!-- Résultat -->
+  <section class="ecran resultat" id="resultat" hidden>
+    <div class="medaille" id="medaille">🏆</div>
+    <p class="muted">Tu as atteint le niveau</p>
+    <div class="niveau-final"><span id="niveau-final">0</span><small>/10</small></div>
+    <span class="certif" id="certif"></span>
+    <div class="chiffres">
+      <div><b id="r-bonnes">0</b><span>bonnes réponses</span></div>
+      <div><b id="r-vies">0</b><span>vies restantes</span></div>
+      <div><b id="r-temps">0</b><span>temps total</span></div>
+    </div>
+    <p class="sous" id="r-message"></p>
+    <button class="btn btn-orange" id="partager">📲 Partager mon résultat</button>
+    <a class="btn btn-contour" href="compte.html">Retour à mon espace</a>
+    <a class="btn btn-contour" href="./">Voir la Guerre des pays</a>
+  </section>
+</main>
+
+<div class="reseau" id="reseau" hidden>📡 Connexion perdue, nouvel essai…</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="commun.js"></script>
+<script src="jeu.js"></script>
+</body>
+</html>
