@@ -76,7 +76,7 @@
   /* ---------- Lecture des données ---------- */
   async function chargerSessions() {
     if (sb) {
-      const { data, error } = await sb.from('sessions').select('*').order('debut');
+      const { data, error } = await sb.from('sessions').select('*').eq('est_test', false).order('debut');
       if (!error && data && data.length) return normaliserSessions(data);
       if (error) console.warn(error);
     }

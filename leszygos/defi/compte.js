@@ -81,9 +81,11 @@
       ? `Ta partie s'ouvrira le ${D.formatJourHeure(p.debut)}`
       : now <= p.fin ? 'C\'est l\'heure : ta partie t\'attend !' : 'Cette session est terminée.';
     const jouer = $('jouer');
-    jouer.href = `jeu.html?j=${encodeURIComponent(p.id)}`;
-    jouer.textContent = '🧠 Jouer ma partie';
+    jouer.href = `partie.html?j=${encodeURIComponent(p.id)}`;
+    jouer.textContent = '🎮 Jouer ma partie';
     jouer.hidden = now < p.debut || now > p.fin;
+    $('partager-resultat').hidden = true; $('certificat').hidden = true; etat('certificat-etat', '');
+    compteARebours(p);
     chargerPartie(p);
 
     const nomPack = p.session.pack_nom || 'Pack Fêtes';
@@ -97,19 +99,49 @@
     chargerVitrine();
   }
 
-  // Partie déjà commencée ou terminée : on adapte le bouton
+  // Avant le départ : compte à rebours
+  let tRebours = 0;
+  function compteARebours(p) {
+    clearInterval(tRebours);
+    const box = $('rebours');
+    const maj = () => {
+      const ms = p.debut - new Date();
+      if (ms <= 0) { box.hidden = true; clearInterval(tRebours); if (courante === p) afficher(); return; }
+      const j = Math.floor(ms / 86400000), h = Math.floor(ms / 3600000) % 24, m = Math.floor(ms / 60000) % 60, s = Math.floor(ms / 1000) % 60;
+      box.textContent = (j ? `${j} j ` : '') + `${String(h).padStart(2, '0')} h ${String(m).padStart(2, '0')} min ${String(s).padStart(2, '0')} s`;
+      box.hidden = false;
+    };
+    if (new Date() < p.debut) { maj(); tRebours = setInterval(maj, 1000); } else box.hidden = true;
+  }
+
+  const NOMS_BADGES = { bronze: 'Badge Bronze 🥉', argent: 'Badge Argent 🥈', or: 'Badge Or 🥇', legende: 'Badge Légende 👑' };
+  // Partie en cours ou terminée : « Reprendre ma partie » ou le résultat avec « Partager »
   async function chargerPartie(p) {
-    const { data } = await sb.from('parties').select('niveau_atteint, fin_le').eq('joueur_id', p.id).maybeSingle();
+    const { data } = await sb.from('parties').select('niveau_atteint, fin_le').eq('joueur_id', p.id).is('archivee_le', null).maybeSingle();
     if (!data || courante !== p) return;
     const jouer = $('jouer');
     if (data.fin_le) {
-      $('partie-texte').textContent = `Partie terminée : niveau ${data.niveau_atteint}/10 atteint 🎉`;
+      const badge = NOMS_BADGES[{ 1: 'bronze', 2: 'bronze', 3: 'bronze', 4: 'bronze', 5: 'argent', 6: 'argent', 7: 'argent', 8: 'or', 9: 'or', 10: 'legende' }[data.niveau_atteint]];
+      $('partie-texte').textContent = `Partie terminée : niveau ${data.niveau_atteint}/10 🎉${badge ? ' · ' + badge : ''}`;
       jouer.textContent = '🏅 Voir mon résultat'; jouer.hidden = false;
+      $('partager-resultat').href = `partie.html?j=${encodeURIComponent(p.id)}#partager`; $('partager-resultat').hidden = false;
+      const { data: r } = await sb.from('resultats_joueurs').select('rang, classes, certificat_path').eq('joueur_id', p.id).maybeSingle();
+      if (r && courante === p) {
+        $('partie-texte').textContent += ` · ${r.rang}e sur ${r.classes}`;
+        $('certificat').hidden = !r.certificat_path;
+      }
     } else if (new Date() <= p.fin) {
       $('partie-texte').textContent = `Partie en cours : niveau ${data.niveau_atteint}/10 atteint`;
       jouer.textContent = '▶️ Reprendre ma partie'; jouer.hidden = false;
     }
   }
+  $('certificat').addEventListener('click', async () => {
+    const b = $('certificat'); b.disabled = true; etat('certificat-etat', 'Préparation du certificat…');
+    const r = await D.appeler('certificat', { session_id: courante.session_id });
+    b.disabled = false;
+    if (r.ok && r.data.url) { etat('certificat-etat', ''); location.href = r.data.url; return; }
+    etat('certificat-etat', (r.data && r.data.erreur) || 'Certificat indisponible pour le moment.', 'ko');
+  });
 
   async function chargerFilleuls() {
     const { data } = await sb.rpc('mes_filleuls');

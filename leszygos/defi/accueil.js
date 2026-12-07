@@ -170,6 +170,19 @@
     ]);
     [g, st, stn, cl, une, sp].forEach(r => { if (r.error) console.warn(r.error); });
     appliquer({ guerre: g.data, stats: st.data, niveaux: stn.data, vitrines: cl.data, une: une.data, sponsors: sp.data });
+    chargerPalmares();
+  }
+  // Palmarès de la dernière session terminée : pays vainqueur et « Pays le plus malin » (figés à la clôture)
+  async function chargerPalmares() {
+    const { data } = await sb.from('palmares_sessions').select('nom, pays_nom, pays_drapeau, malin_nom, malin_drapeau')
+      .order('fin', { ascending: false }).limit(1);
+    const p = data && data[0], box = $('palmares-une');
+    if (!p || !p.pays_nom) { box.hidden = true; return; }
+    $('palmares-titre').textContent = `Palmarès de la ${p.nom.toLowerCase()}`;
+    const l = $('palmares-lignes'); l.innerHTML = '';
+    l.append(D.el('span', null, '🏆 Vainqueur de la Guerre des pays : ', D.el('b', { text: `${p.pays_drapeau} ${p.pays_nom}` })));
+    if (p.malin_nom) l.append(D.el('br'), D.el('span', null, '🧠 Pays le plus malin : ', D.el('b', { text: `${p.malin_drapeau} ${p.malin_nom}` })));
+    box.hidden = false;
   }
   function appliquer(d) {
     afficherGuerre(d.guerre || []);

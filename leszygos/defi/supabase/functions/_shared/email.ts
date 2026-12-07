@@ -17,6 +17,7 @@ export type DonneesBienvenue = {
   lienConnexion: string;   // lien magique (ou page compte en secours)
   lienCompte: string;
   lienParrainage: string;
+  finTexte?: string | null;  // renseigné si la session est DÉJÀ en cours : la partie est ouverte
 };
 
 const echapper = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
@@ -59,7 +60,10 @@ export function emailBienvenue(d: DonneesBienvenue) {
 
 <tr><td style="padding:18px 24px 6px">
   <h2 style="margin:0 0 6px;font-size:19px;color:#111111">2. Ta partie : ${echapper(d.sessionNom)}</h2>
-  <p style="margin:0;font-size:15px;line-height:1.5">Départ le <b>${echapper(d.departTexte)}</b> (heure de Bruxelles). Ensuite, tu as 7 jours pour jouer quand tu veux : 10 niveaux, 3 questions par niveau, 3 vies, <b>une seule tentative</b> (environ 10 minutes). Échauffe tes neurones.</p>
+  ${d.finTexte
+    ? `<p style="margin:0 0 10px;font-size:15px;line-height:1.5"><b>⏰ Ta partie est déjà ouverte !</b> Tu as jusqu'au <b>${echapper(d.finTexte)}</b> (heure de Bruxelles) pour la jouer : 10 niveaux, 3 questions par niveau, 3 vies, <b>une seule tentative</b> (environ 10 minutes). Mets-toi au calme, avec une bonne connexion.</p>
+  ${bouton(d.lienConnexion, '🎮 Jouer ma partie')}`
+    : `<p style="margin:0;font-size:15px;line-height:1.5">Départ le <b>${echapper(d.departTexte)}</b> (heure de Bruxelles). Ensuite, tu as 7 jours pour jouer quand tu veux : 10 niveaux, 3 questions par niveau, 3 vies, <b>une seule tentative</b> (environ 10 minutes). Échauffe tes neurones.</p>`}
   <p style="margin:10px 0 0;font-size:15px;line-height:1.5">Et bonne nouvelle : <b>${echapper(d.drapeau)} ${echapper(d.paysNom)} vient de gagner 10 points</b> dans la Guerre des pays grâce à toi.</p>
 </td></tr>
 
@@ -93,7 +97,7 @@ export function emailBienvenue(d: DonneesBienvenue) {
 ${annonce ? `${annonce} Tu le recevras par e-mail dès sa sortie.` : d.lienPack ? `Télécharge-le ici (lien valable 30 jours) : ${d.lienPack}` : `Télécharge-le depuis ton espace : ${d.lienCompte}`}
 
 2. TA PARTIE : ${d.sessionNom}
-Départ le ${d.departTexte} (heure de Bruxelles). Ensuite, 7 jours pour jouer quand tu veux : 10 niveaux, 3 questions par niveau, 3 vies, une seule tentative (environ 10 minutes).
+${d.finTexte ? `Ta partie est déjà ouverte ! Tu as jusqu'au ${d.finTexte} (heure de Bruxelles) pour la jouer : 10 niveaux, 3 questions par niveau, 3 vies, une seule tentative (environ 10 minutes). Lien direct : ${d.lienConnexion}` : `Départ le ${d.departTexte} (heure de Bruxelles). Ensuite, 7 jours pour jouer quand tu veux : 10 niveaux, 3 questions par niveau, 3 vies, une seule tentative (environ 10 minutes).`}
 ${d.drapeau} ${d.paysNom} vient de gagner 10 points grâce à toi !
 
 3. TON ESPACE JOUEUR (lien de connexion valable 24 h)
@@ -112,7 +116,7 @@ Aucun gain en argent. Montant payé : 10,00 €. Régime particulier de franchis
 }
 
 /* ---------- Gabarit commun des petits e-mails ---------- */
-function gabarit(sujet: string, apercu: string, titre: string, corpsHtml: string) {
+function gabarit(sujet: string, apercu: string, titre: string, corpsHtml: string, lienDesabo?: string | null) {
   return `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${echapper(sujet)}</title></head>
 <body style="margin:0;padding:0;background:#f4f1ee">
 <div style="display:none;max-height:0;overflow:hidden">${echapper(apercu)}</div>
@@ -125,7 +129,7 @@ function gabarit(sujet: string, apercu: string, titre: string, corpsHtml: string
 <tr><td style="padding:12px 24px 8px;font-size:15px;line-height:1.55">${corpsHtml}</td></tr>
 <tr><td style="padding:18px 24px 26px;border-top:1px solid #eeeeee">
   <p style="margin:0;font-size:15px">À très vite,<br><b>Les Zygos</b> 🧡</p>
-  <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#888888">Tu reçois cet e-mail parce que tu es inscrit au Défi Impossible des Zygos. Une question ? Réponds simplement à cet e-mail.</p>
+  <p style="margin:12px 0 0;font-size:12px;line-height:1.5;color:#888888">Tu reçois cet e-mail parce que tu es inscrit au Défi Impossible des Zygos. Une question ? Réponds simplement à cet e-mail.${lienDesabo ? `<br><a href="${echapper(lienDesabo)}" style="color:#888888">Ne plus recevoir les annonces des prochaines sessions</a>` : ''}</p>
 </td></tr>
 </table></td></tr></table></body></html>`;
 }
@@ -163,6 +167,103 @@ Télécharge-le ici (lien valable 30 jours) : ${d.lienPack}
 Ensuite, depuis ton espace : ${d.lienCompte}
 
 Les Zygos`;
+  return { sujet, html, texte };
+}
+
+/* ---------- E-mails programmés de la session ---------- */
+const REGLES_HTML = `<ul style="margin:8px 0 12px;padding-left:20px">
+<li><b>10 niveaux de 3 questions</b>, un chrono par question.</li>
+<li><b>3 vies</b> pour toute la partie : mauvaise réponse ou temps écoulé = une vie en moins.</li>
+<li><b>Une seule tentative</b>, environ 10 minutes : mets-toi au calme, avec une bonne connexion.</li></ul>`;
+const REGLES_TEXTE = `- 10 niveaux de 3 questions, un chrono par question.
+- 3 vies pour toute la partie : mauvaise réponse ou temps écoulé = une vie en moins.
+- Une seule tentative, environ 10 minutes : mets-toi au calme, avec une bonne connexion.`;
+
+export function emailCestParti(d: { pseudo: string; finTexte: string; lienJouer: string; lienCompte: string; paysNom: string; drapeau: string }) {
+  const sujet = '⏰ C\'est parti ! Ta partie du Défi Impossible est ouverte';
+  const html = gabarit(sujet, `Tu as jusqu'au ${d.finTexte} pour jouer ta partie.`, `C'est parti, ${echapper(d.pseudo)}&nbsp;! 🚀`, `
+<p style="margin:0 0 6px">Le Défi Impossible est lancé. Ta partie t'attend, et ${echapper(d.drapeau)} ${echapper(d.paysNom)} compte sur toi.</p>
+${REGLES_HTML}
+${bouton(d.lienJouer, '🎮 Jouer ma partie')}
+<p style="margin:6px 0 12px;font-size:13px;color:#777;text-align:center">Ce bouton te connecte directement (lien valable 24 h). Ensuite : <a href="${echapper(d.lienCompte)}" style="color:#FF7A1A">ton espace joueur</a>.</p>
+<p style="margin:0;padding:12px 14px;background:#fff4ec;border-radius:12px;text-align:center">Fin de la session : <b>${echapper(d.finTexte)}</b> (heure de Bruxelles).</p>`);
+  const texte = `C'est parti, ${d.pseudo} !
+
+Le Défi Impossible est lancé. Ta partie t'attend, et ${d.drapeau} ${d.paysNom} compte sur toi.
+${REGLES_TEXTE}
+
+Jouer ma partie (lien de connexion valable 24 h) : ${d.lienJouer}
+Ensuite : ${d.lienCompte}
+
+Fin de la session : ${d.finTexte} (heure de Bruxelles).
+
+Les Zygos`;
+  return { sujet, html, texte };
+}
+
+export function emailRelance(d: { pseudo: string; finTexte: string; lienJouer: string; lienCompte: string; paysNom: string; drapeau: string }) {
+  const sujet = 'Plus que 2 jours pour jouer ta partie (ton pays compte sur toi)';
+  const html = gabarit(sujet, `Ta partie n'est pas encore jouée : tu as jusqu'au ${d.finTexte}.`, `Tu n'as pas encore joué, ${echapper(d.pseudo)}&nbsp;! 😱`, `
+<p style="margin:0 0 6px">Ta partie du Défi Impossible t'attend toujours. Chaque niveau atteint rapporte <b>1 point de plus</b> à ${echapper(d.drapeau)} ${echapper(d.paysNom)} dans la Guerre des pays.</p>
+${REGLES_HTML}
+${bouton(d.lienJouer, '🎮 Jouer ma partie maintenant')}
+<p style="margin:6px 0 12px;font-size:13px;color:#777;text-align:center">Lien de connexion valable 24 h. Ensuite : <a href="${echapper(d.lienCompte)}" style="color:#FF7A1A">ton espace joueur</a>.</p>
+<p style="margin:0;padding:12px 14px;background:#fff4ec;border-radius:12px;text-align:center">Dernier délai : <b>${echapper(d.finTexte)}</b> (heure de Bruxelles).</p>`);
+  const texte = `Tu n'as pas encore joué, ${d.pseudo} !
+
+Ta partie du Défi Impossible t'attend toujours. Chaque niveau atteint rapporte 1 point de plus à ${d.drapeau} ${d.paysNom}.
+${REGLES_TEXTE}
+
+Jouer ma partie (lien valable 24 h) : ${d.lienJouer}
+Ensuite : ${d.lienCompte}
+
+Dernier délai : ${d.finTexte} (heure de Bruxelles).
+
+Les Zygos`;
+  return { sujet, html, texte };
+}
+
+export type DonneesResultats = {
+  pseudo: string; sessionNom: string; niveau: number; badgeNom: string; rang: number; classes: number;
+  mieuxQuePct: number | null; paysNom: string; drapeau: string;
+  vainqueur: { nom: string; drapeau: string } | null; malin: { nom: string; drapeau: string } | null;
+  lienCertificat: string | null; lienCompte: string; lienClassement: string;
+  suivante: { nom: string; departTexte: string; packNom: string; lienInscription: string } | null; // seulement si consentement
+  lienDesabo: string | null;
+};
+
+export function emailResultats(d: DonneesResultats) {
+  const sujet = `🏆 Tes résultats du Défi Impossible : niveau ${d.niveau}/10`;
+  const mieux = d.mieuxQuePct == null ? '' : `Tu fais mieux que <b>${d.mieuxQuePct} %</b> des joueurs.`;
+  const html = gabarit(sujet, `Niveau ${d.niveau}/10, ${d.rang}e sur ${d.classes}. Ton certificat est prêt.`, `Bravo ${echapper(d.pseudo)}&nbsp;! 🏆`, `
+<p style="margin:0 0 12px">La ${echapper(d.sessionNom.toLowerCase())} du Défi Impossible est terminée. Voici ton bilan :</p>
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="margin:0 0 12px;background:#111111;border-radius:14px;color:#ffffff;text-align:center">
+<tr><td style="padding:18px 12px">
+  <div style="font-size:14px;color:#FF7A1A;font-weight:bold;letter-spacing:1px">NIVEAU ATTEINT</div>
+  <div style="font-size:44px;font-weight:bold;line-height:1.1">${d.niveau}/10</div>
+  <div style="font-size:16px;margin-top:4px">${echapper(d.badgeNom)}</div>
+  <div style="font-size:15px;margin-top:10px;color:#cccccc">Rang : <b style="color:#ffffff">${d.rang}<sup>e</sup></b> sur ${d.classes}${mieux ? `<br>${mieux}` : ''}</div>
+</td></tr></table>
+${d.vainqueur ? `<p style="margin:0 0 6px">🏳️ <b>Pays vainqueur de la Guerre des pays :</b> ${echapper(d.vainqueur.drapeau)} ${echapper(d.vainqueur.nom)}</p>` : ''}
+${d.malin ? `<p style="margin:0 0 6px">🧠 <b>Pays le plus malin :</b> ${echapper(d.malin.drapeau)} ${echapper(d.malin.nom)}</p>` : ''}
+<p style="margin:0 0 12px">Merci d'avoir joué pour ${echapper(d.drapeau)} ${echapper(d.paysNom)} !</p>
+${d.lienCertificat ? bouton(d.lienCertificat, '📜 Télécharger mon certificat') + `<p style="margin:6px 0 12px;font-size:13px;color:#777;text-align:center">Lien valable 30 jours. Ensuite, retrouve-le dans <a href="${echapper(d.lienCompte)}" style="color:#FF7A1A">ton espace joueur</a>.</p>`
+  : `<p style="margin:0 0 12px;text-align:center">Ton certificat sera disponible dans <a href="${echapper(d.lienCompte)}" style="color:#FF7A1A">ton espace joueur</a>.</p>`}
+<p style="margin:0 0 12px;text-align:center"><a href="${echapper(d.lienClassement)}" style="color:#111111;font-weight:bold">Voir le classement final →</a></p>
+${d.suivante ? `<div style="margin:16px 0 0;padding:14px 16px;background:#fff4ec;border:2px dashed #FF7A1A;border-radius:12px">
+<p style="margin:0 0 6px;font-size:17px"><b>🎉 La revanche : ${echapper(d.suivante.nom)}</b></p>
+<p style="margin:0 0 10px">Départ le <b>${echapper(d.suivante.departTexte)}</b>, avec un tout nouveau pack : le <b>${echapper(d.suivante.packNom)}</b>. Nouvelles questions, la carte repart de zéro.</p>
+${bouton(d.suivante.lienInscription, 'Je m\'inscris à la session suivante', '#111111', '#ffffff')}</div>` : ''}`, d.lienDesabo);
+  const texte = `Bravo ${d.pseudo} !
+
+La ${d.sessionNom.toLowerCase()} du Défi Impossible est terminée.
+Niveau atteint : ${d.niveau}/10 (${d.badgeNom})
+Rang : ${d.rang}e sur ${d.classes}${d.mieuxQuePct == null ? '' : ` — tu fais mieux que ${d.mieuxQuePct} % des joueurs`}
+${d.vainqueur ? `Pays vainqueur : ${d.vainqueur.drapeau} ${d.vainqueur.nom}\n` : ''}${d.malin ? `Pays le plus malin : ${d.malin.drapeau} ${d.malin.nom}\n` : ''}
+${d.lienCertificat ? `Ton certificat (lien valable 30 jours) : ${d.lienCertificat}` : `Ton certificat : ${d.lienCompte}`}
+Classement final : ${d.lienClassement}
+${d.suivante ? `\nLA REVANCHE : ${d.suivante.nom}, départ le ${d.suivante.departTexte}, avec le ${d.suivante.packNom}.\nInscription : ${d.suivante.lienInscription}\n` : ''}
+Les Zygos${d.lienDesabo ? `\n\nNe plus recevoir les annonces des prochaines sessions : ${d.lienDesabo}` : ''}`;
   return { sujet, html, texte };
 }
 

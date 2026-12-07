@@ -49,6 +49,7 @@
   .vitrine .aller{font-size:13px;font-weight:700;color:var(--blue);border:2px solid var(--blue);border-radius:10px;padding:6px 10px;white-space:nowrap;text-decoration:none}
   .partie{text-align:center;border-style:dashed}
   .partie .ico{font-size:40px}
+  .rebours{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:28px;color:var(--orange);font-variant-numeric:tabular-nums;margin-top:6px}
   .partie b{font-family:'Baloo 2',sans-serif;font-size:22px;display:block;line-height:1.15;margin:6px 0}
   .deconnexion{display:block;margin:20px auto 0;background:none;border:0;color:var(--muted);text-decoration:underline;font:500 14px 'Poppins',sans-serif;cursor:pointer;padding:10px}
   .bandeau{border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:14px}
@@ -116,7 +117,11 @@
       <div class="t">Ta partie</div>
       <b id="partie-texte">Ta partie s'ouvrira bientôt</b>
       <span class="muted petit">10 niveaux, 3 questions par niveau, 3 vies, une seule tentative. Environ 10 minutes : prépare tes neurones.</span>
-      <a class="btn btn-orange" id="jouer" href="jeu.html" hidden style="margin-top:14px">🧠 Jouer ma partie</a>
+      <div class="rebours" id="rebours" hidden aria-live="off"></div>
+      <a class="btn btn-orange" id="jouer" href="partie.html" hidden style="margin-top:14px">🎮 Jouer ma partie</a>
+      <a class="btn btn-bleu" id="partager-resultat" href="partie.html" hidden>📲 Partager mon résultat</a>
+      <button class="btn btn-contour" id="certificat" type="button" hidden>📜 Télécharger mon certificat</button>
+      <p class="etat" id="certificat-etat"></p>
     </div>
 
     <div class="carte">

@@ -3,7 +3,7 @@
 // Toute modification est notée dans admin_journal.
 import { avantPropos, json, lireJson, supabaseServeur, utilisateurConnecte } from '../_shared/http.ts';
 import { nettoyerPseudo, PSEUDO_RE, nettoyerTexte, longueur } from '../_shared/validation.ts';
-import { envoyerBienvenue, envoyerPack, envoyerRefusVitrine, lienConnexion, nouvelEnvoi } from '../_shared/envois.ts';
+import { envoyerBienvenue, envoyerPack, envoyerProgramme, envoyerRefusVitrine, lienConnexion, nouvelEnvoi, TypeProgramme } from '../_shared/envois.ts';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
     sb.from('admin_journal').insert({ admin: email, action, cible, details });
 
   try {
-    const r = await traiter(f, journal);
+    const r = await traiter(f, journal, email);
     return json(req, r);
   } catch (e) {
     if (e instanceof Refus) return json(req, { erreur: e.message }, e.statut);
@@ -52,7 +52,7 @@ const entier = (v: unknown) => { const n = Number(v); if (!Number.isSafeInteger(
 function verifier(r: { data: unknown; error: { message: string } | null }): any { if (r.error) throw new Error(r.error.message); return r.data; }
 
 // deno-lint-ignore no-explicit-any
-async function traiter(f: Obj, journal: (a: string, c: string | null, d?: Obj) => any): Promise<Obj> {
+async function traiter(f: Obj, journal: (a: string, c: string | null, d?: Obj) => any, admin: string): Promise<Obj> {
   const sb = supabaseServeur();
   switch (f.action) {
     case 'moi':
@@ -154,6 +154,7 @@ async function traiter(f: Obj, journal: (a: string, c: string | null, d?: Obj) =
         const v = verifier(await sb.from('vitrines').select('motif_refus').eq('joueur_id', e.joueur_id).single());
         ok = await envoyerRefusVitrine(e.joueur_id, v.motif_refus || 'Ta vitrine doit être corrigée.', id);
       } else if (e.type === 'pack') ok = (await envoyerPack(e.joueur_id, id)).ok;
+      else if (['cest_parti', 'relance', 'resultats'].includes(e.type)) ok = (await envoyerProgramme(e.type as TypeProgramme, e.joueur_id, id)).ok;
       else throw new Refus('Type d\'e-mail inconnu.');
       await journal('email_renvoye', String(id), { type: e.type, ok });
       if (!ok) throw new Refus('Nouvel échec de l\'envoi. Vérifie la clé Brevo et l\'adresse.', 502);
@@ -198,6 +199,65 @@ async function traiter(f: Obj, journal: (a: string, c: string | null, d?: Obj) =
         .eq('session_id', id).eq('statut_paiement', 'paye').is('pack_envoye_le', null);
       await journal('pack_envoye', String(id), { envoyes, erreurs: erreurs.length });
       return { envoyes, erreurs, restants: count ?? 0, bloque: erreurs.length > 0 && envoyes === 0 };
+    }
+
+    /* ---------------- Parties ---------------- */
+    case 'parties': {
+      const id = entier(f.session_id);
+      return { parties: verifier(await sb.rpc('admin_parties', { p_session: id })) };
+    }
+    case 'partie_autoriser': {
+      // Panne avérée (prévu par le règlement) : l'ancienne partie est archivée, jamais supprimée
+      const id = uuid(f.joueur_id);
+      const motif = nettoyerTexte(f.motif);
+      if (!motif || longueur(motif) > 300) throw new Refus('Indique le motif (panne constatée, 300 caractères maximum).');
+      const r = verifier(await sb.rpc('admin_autoriser_partie', { p_joueur: id, p_motif: motif }));
+      await journal('nouvelle_partie_autorisee', id, { motif, ...r });
+      return { ok: true, ...r };
+    }
+    case 'stats_partie': {
+      const id = entier(f.session_id);
+      return { stats: verifier(await sb.rpc('admin_stats_partie', { p_session: id })) };
+    }
+    case 'partie_test': {
+      const r = verifier(await sb.rpc('admin_partie_test', { p_email: admin, p_pays: 'BE' }));
+      await journal('partie_test', r.joueur_id);
+      return { ok: true, joueur_id: r.joueur_id };
+    }
+    case 'test_inscrire': {
+      // Inscrit le compte admin (gratuitement) à la session de test et lui envoie l'e-mail de bienvenue
+      const joueurId = verifier(await sb.rpc('admin_joueur_test', { p_email: admin, p_pays: 'BE' })) as string;
+      const emailId = await nouvelEnvoi(joueurId, 'bienvenue', admin);
+      const ok = await envoyerBienvenue(joueurId, emailId, await lienConnexion(admin));
+      await journal('test_inscrit', joueurId, { bienvenue: ok });
+      return { ok: true, joueur_id: joueurId, bienvenue: ok };
+    }
+    case 'test_reinitialiser': {
+      const r = verifier(await sb.rpc('admin_reinitialiser_test'));
+      await journal('test_reinitialise', '99', r);
+      return { ok: true, ...r };
+    }
+    case 'taches_lancer': {
+      // Lance tout de suite la tâche programmée (sans attendre le prochain quart d'heure)
+      const { data: conf } = await sb.from('taches_config').select('cle').eq('id', 1).single();
+      const rep = await fetch(`${Deno.env.get('SUPABASE_URL')}/functions/v1/taches`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-taches-cle': conf!.cle }, body: '{}',
+      });
+      const bilan = await rep.json().catch(() => ({ erreur: 'Réponse illisible' }));
+      await journal('taches_lancees', null, { statut: rep.status });
+      return { ok: rep.ok, bilan };
+    }
+    case 'taches_etat': {
+      const { data } = await sb.from('taches_config').select('derniere_execution, dernier_bilan').eq('id', 1).single();
+      return { taches: data };
+    }
+    case 'generique_csv': {
+      const id = entier(f.session_id);
+      const lignes = verifier(await sb.from('generique_pseudos').select('pseudo, pays_code, paye_le').eq('session_id', id).order('paye_le'));
+      const champ = (v: string) => /[",;\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v;
+      const csv = ['pseudo;pays'].concat(lignes.map((l: Obj) => `${champ(l.pseudo)};${l.pays_code}`)).join('\r\n');
+      await journal('generique_exporte', String(id), { lignes: lignes.length });
+      return { csv, lignes: lignes.length };
     }
 
     case 'journal':

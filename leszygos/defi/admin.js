@@ -60,7 +60,8 @@
     document.querySelectorAll('[data-panneau]').forEach(p => { p.hidden = p.dataset.panneau !== o; });
     if (o === 'joueurs' && !charges.joueurs) { charges.joueurs = 1; chargerJoueurs(); chargerEmails(); }
     if (o === 'stats') chargerStats();
-    if (o === 'sessions') { chargerSessions(); chargerJournal(); }
+    if (o === 'sessions') { chargerSessions(); chargerJournal(); chargerTaches(); }
+    if (o === 'parties') chargerParties();
   }));
 
   /* ---------------- Vitrines ---------------- */
@@ -258,7 +259,7 @@
     sessionsCache = r.data.sessions;
     box.innerHTML = '';
     sessionsCache.forEach(s => box.append(formSession(s, false)));
-    const prochain = Math.max(0, ...sessionsCache.map(s => s.id)) + 1;
+    const prochain = Math.max(0, ...sessionsCache.filter(s => !s.est_test).map(s => s.id)) + 1;
     const ajout = el('button', { class: 'btn btn-contour', text: `+ Créer la session ${prochain}` });
     ajout.addEventListener('click', () => { ajout.replaceWith(formSession({ id: prochain, nom: `Session ${prochain}`, pack_nom: 'Pack', pack_path: `session-${prochain}/` }, true)); });
     box.append(ajout);
@@ -289,8 +290,27 @@
       const d = await action(save, 'session_enregistrer', corps, 'Session enregistrée ✓');
       if (d) chargerSessions();
     });
-    div.append(el('div', { class: 'tete' }, el('b', { text: nouvelle ? `Nouvelle session ${s.id}` : `${s.nom} (n° ${s.id})` }),
-      nouvelle ? null : el('span', { class: 'petit muted', text: `${s.inscrits} inscrits payés` })), form);
+    if (s.est_test) div.classList.add('test');
+    div.append(el('div', { class: 'tete' }, el('b', { text: nouvelle ? `Nouvelle session ${s.id}` : `${s.est_test ? '🧪 ' : ''}${s.nom} (n° ${s.id})${s.est_test ? ' : cachée, pour tes tests' : ''}` }),
+      nouvelle ? null : el('span', { class: 'petit muted', text: `${s.inscrits} inscrit(s)` })), form);
+    if (!nouvelle) {
+      const e = s.emails || {};
+      div.append(el('p', { class: 'petit muted', style: 'margin-top:8px' },
+        `Relance prévue : ${s.relance ? s.relance.replace('T', ' à ') : '—'} · E-mails envoyés : C'est parti ${e.cest_parti || 0}, relance ${e.relance || 0}, résultats ${e.resultats || 0} · `,
+        s.cloturee_le ? `Clôturée le ${date(s.cloturee_le)}, ${s.certificats} certificat(s)` : 'Pas encore clôturée (automatique 30 min après la fin)'));
+    }
+    if (s.est_test) {
+      div.append(el('p', { class: 'petit', style: 'margin-top:8px' }, 'Parcours complet sur ton compte : 1) inscris ton compte, 2) mets un début dans quelques minutes, ',
+        'une fin 1 à 2 h plus tard, puis enregistre, 3) lance la tâche programmée (ou attends le quart d\'heure suivant). Relance à 60 % de la durée, résultats 30 min après la fin.'));
+      const b1 = el('button', { class: 'btn btn-bleu btn-petit', text: '1. Inscrire mon compte (gratuit, e-mail de bienvenue)' });
+      b1.addEventListener('click', async () => { const d = await action(b1, 'test_inscrire', null, 'Compte inscrit à la session de test ✓'); if (d) { if (!d.bienvenue) alert('Inscrit, mais l\'e-mail de bienvenue n\'est pas parti (voir E-mails en échec).'); chargerSessions(); } });
+      const b2 = el('button', { class: 'btn btn-contour btn-petit', text: '↺ Réinitialiser (parties archivées, e-mails à renvoyer)' });
+      b2.addEventListener('click', async () => { if (!confirm('Réinitialiser la session de test ? Tes parties de test sont archivées (pas supprimées) et les e-mails programmés pourront repartir.')) return;
+        const d = await action(b2, 'test_reinitialiser', null, 'Session de test réinitialisée ✓'); if (d) chargerSessions(); });
+      const b3 = el('button', { class: 'btn btn-contour btn-petit', text: '⚡ Lancer la tâche programmée maintenant' });
+      b3.addEventListener('click', async () => { const d = await action(b3, 'taches_lancer', null, 'Tâche exécutée ✓'); if (d) { alert('Bilan : ' + JSON.stringify(d.bilan)); chargerSessions(); chargerTaches(); } });
+      div.append(el('div', { class: 'actions' }, b1, b2, b3));
+    }
     if (!nouvelle) {
       const pack = el('p', { class: 'petit', style: 'margin-top:10px' });
       pack.append(s.pack_depose ? '✅ Fichier du pack déposé' : `❌ Fichier pas encore déposé : dépose-le dans Supabase > Storage > packs, à l'emplacement « ${s.pack_path || '?'} »`);
@@ -323,4 +343,103 @@
       el('td', { text: (x.cible || '').slice(0, 8) }), el('td', { class: 'petit muted', text: x.details ? JSON.stringify(x.details).slice(0, 120) : '' }))));
     if (!tb.children.length) box.append(el('p', { class: 'vide', text: 'Rien pour l\'instant.' })); else box.append(t);
   }
+
+  /* ---------------- Tâche programmée (toutes les 15 min) ---------------- */
+  async function chargerTaches() {
+    let r; try { r = await admin('taches_etat'); } catch (e) { return; }
+    const x = (r.data && r.data.taches) || {}, b = x.dernier_bilan || {}, box = $('taches-etat');
+    box.innerHTML = '';
+    const em = b.emails || {};
+    box.append(el('b', { text: '⏱️ Tâche programmée (toutes les 15 minutes)' }), el('br'),
+      el('span', { class: 'petit' }, x.derniere_execution ? `Dernier passage : ${date(x.derniere_execution)} · ` : 'Pas encore exécutée · ',
+        `e-mails : ${Object.entries(em).map(([k, v]) => `${k} ${v}`).join(', ') || 'aucun'} · certificats : ${b.certificats || 0}`,
+        b.erreurs ? ` · ⚠️ ${b.erreurs} erreur(s)` : '', b.quota_atteint ? ' · ⚠️ quota Brevo atteint (reprise automatique)' : ''));
+  }
+
+  /* ---------------- Parties ---------------- */
+  let sessionsParties = null;
+  async function remplirSessionsParties() {
+    if (sessionsParties) return;
+    let r; try { r = await admin('sessions'); } catch (e) { return; }
+    sessionsParties = (r.data && r.data.sessions) || [];
+    const sel = $('parties-session'); sel.innerHTML = '';
+    const now = new Date();
+    sessionsParties.forEach(s => sel.append(el('option', { value: s.id, text: s.est_test ? '🧪 Session de test' : s.nom })));
+    const enCours = sessionsParties.filter(s => !s.est_test).find(s => new Date(s.fin) > now);
+    if (enCours) sel.value = enCours.id;
+  }
+  async function chargerParties() {
+    await remplirSessionsParties();
+    const id = Number($('parties-session').value);
+    if (!id) return;
+    const box = $('liste-parties'); box.innerHTML = '<p class="muted">Chargement…</p>';
+    let r, st; try { [r, st] = await Promise.all([admin('parties', { session_id: id }), admin('stats_partie', { session_id: id })]); } catch (e) { return; }
+    const parties = (r.data && r.data.parties) || [];
+    box.innerHTML = '';
+    const actives = parties.filter(p => p.statut !== 'archivee');
+    $('parties-resume').textContent = `${actives.length} partie(s) : ${actives.filter(p => p.statut === 'terminee').length} terminée(s), ${actives.filter(p => p.statut === 'en_cours').length} en cours, ${parties.length - actives.length} archivée(s).`;
+    if (!parties.length) box.append(el('p', { class: 'vide', text: 'Aucune partie pour l\'instant.' }));
+    else {
+      const t = el('table', null, el('thead', null, el('tr', null, ['Pseudo', 'Niveau', 'Vies', 'Temps', 'Statut', 'Début', ''].map(x => el('th', { text: x })))));
+      const tb = el('tbody'); t.append(tb);
+      const LIB = { terminee: 'Terminée', en_cours: 'En cours', archivee: 'Archivée' };
+      parties.forEach(p => {
+        const s = Math.round(p.temps_ms / 1000);
+        const cell = el('td');
+        if (p.statut !== 'archivee' && !p.test) {
+          const b = el('button', { class: 'btn btn-contour btn-petit', text: 'Autoriser une nouvelle partie' });
+          b.addEventListener('click', async () => {
+            const motif = prompt(`Nouvelle partie pour ${p.pseudo} (panne avérée).\nL'ancienne partie sera archivée, pas supprimée.\n\nMotif (obligatoire) :`);
+            if (!motif || !motif.trim()) return;
+            const d = await action(b, 'partie_autoriser', { joueur_id: p.joueur_id, motif: motif.trim() }, 'Nouvelle partie autorisée ✓');
+            if (d) chargerParties();
+          });
+          cell.append(b);
+        }
+        tb.append(el('tr', null,
+          el('td', null, `${p.drapeau} ${p.pseudo}`, p.test ? el('span', { class: 'petit muted', text: ' (test)' }) : null),
+          el('td', { text: `${p.niveau}/10` }), el('td', { text: '❤️'.repeat(p.vies) || '—' }),
+          el('td', { text: `${Math.floor(s / 60)} min ${String(s % 60).padStart(2, '0')}` }),
+          el('td', null, el('span', { class: 'statut-p ' + p.statut, text: LIB[p.statut] || p.statut, title: p.archive_motif || '' }), p.archive_motif ? el('div', { class: 'petit muted', text: p.archive_motif }) : null),
+          el('td', { text: date(p.debut_le) }), cell));
+      });
+      box.append(el('div', { class: 'tableau' }, t));
+    }
+    // Statistiques (vraies parties uniquement)
+    const s = (st && st.data && st.data.stats) || {};
+    const rep = $('repartition-niveaux'); rep.innerHTML = '';
+    const maxN = Math.max(1, ...(s.niveaux || []).map(n => n.joueurs));
+    (s.niveaux || []).forEach(n => rep.append(el('div', null, el('span', { text: `Niveau ${n.niveau}` }),
+      el('span', { class: 'piste' }, el('i', { style: `width:${100 * n.joueurs / maxN}%` })), el('b', { text: n.joueurs }))));
+    if (!s.terminees) rep.append(el('p', { class: 'muted petit', text: 'Aucune vraie partie terminée pour l\'instant (les parties de test ne comptent pas).' }));
+    const q = $('stats-questions'); q.innerHTML = '';
+    const tq = el('table', null, el('thead', null, el('tr', null, ['Q', 'Thème', 'Énoncé', 'Chrono', 'Réponses', 'Réussite', 'Temps écoulés', 'Temps moyen'].map(x => el('th', { text: x })))));
+    const tbq = el('tbody'); tq.append(tbq);
+    (s.questions || []).forEach(x => {
+      const pc = x.reponses ? Math.round(100 * x.bonnes / x.reponses) : null;
+      tbq.append(el('tr', null, el('td', { text: `${x.niveau}.${x.ordre}` }), el('td', { text: (x.theme || '') + (x.memoire ? ' 🧠' : '') }),
+        el('td', { class: 'petit', text: x.enonce }), el('td', { text: `${x.temps} s` }), el('td', { text: x.reponses }),
+        el('td', null, el('span', { class: 'pct' + (pc == null ? '' : pc < 40 ? ' dur' : pc > 85 ? ' facile' : ''), text: pc == null ? '—' : pc + ' %' })),
+        el('td', { text: x.temps_ecoules }), el('td', { text: x.temps_moyen_ms ? (x.temps_moyen_ms / 1000).toFixed(1).replace('.', ',') + ' s' : '—' })));
+    });
+    q.append(el('div', { class: 'tableau' }, tq));
+  }
+  $('parties-session').addEventListener('change', chargerParties);
+  $('rafraichir-parties').addEventListener('click', chargerParties);
+  $('partie-test').addEventListener('click', async () => {
+    const fen = window.open('about:blank', '_blank');   // ouverte tout de suite (sinon bloquée par le navigateur)
+    const d = await action($('partie-test'), 'partie_test', null, 'Partie de test prête ✓');
+    if (!d) { if (fen) fen.close(); return; }
+    const url = `partie.html?j=${encodeURIComponent(d.joueur_id)}`;
+    if (fen) fen.location.href = url; else location.href = url;
+  });
+  $('export-generique').addEventListener('click', async () => {
+    const id = Number($('parties-session').value);
+    const d = await action($('export-generique'), 'generique_csv', { session_id: id });
+    if (!d) return;
+    const blob = new Blob(['\uFEFF' + d.csv], { type: 'text/csv;charset=utf-8' });
+    const a = el('a', { href: URL.createObjectURL(blob), download: `generique-session-${id}.csv` });
+    document.body.append(a); a.click(); a.remove();
+    D.toast(`${d.lignes} pseudo(s) exporté(s) ✓`);
+  });
 })();

@@ -63,6 +63,11 @@
   .form-session{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
   .form-session .large{grid-column:1/-1}
   table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .tableau{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .pct{display:inline-block;min-width:44px;font-weight:800}
+  .pct.dur{color:var(--ko)} .pct.facile{color:var(--ok)}
+  .item.test{border-color:var(--blue)}
+  .statut-p{font-weight:700} .statut-p.en_cours{color:var(--or)} .statut-p.archivee{color:var(--muted);text-decoration:line-through}
   td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
   th{color:var(--muted);font-weight:600;font-size:12px}
   h2{font-size:22px;margin:22px 0 10px}
@@ -98,6 +103,7 @@
     <nav class="onglets" role="tablist">
       <button role="tab" data-onglet="vitrines" aria-selected="true">Vitrines à valider <span class="badge zero" id="compteur-vitrines">0</span></button>
       <button role="tab" data-onglet="joueurs" aria-selected="false">Joueurs</button>
+      <button role="tab" data-onglet="parties" aria-selected="false">Parties</button>
       <button role="tab" data-onglet="stats" aria-selected="false">Statistiques</button>
       <button role="tab" data-onglet="sessions" aria-selected="false">Sessions</button>
     </nav>
@@ -124,6 +130,24 @@
       <div class="liste" id="liste-emails"></div>
     </div>
 
+    <!-- Parties -->
+    <div data-panneau="parties" hidden>
+      <div class="actions" style="margin:0 0 12px">
+        <select id="parties-session" style="width:auto"></select>
+        <button class="btn btn-orange btn-petit" id="partie-test">🎮 Lancer une partie de test</button>
+        <button class="btn btn-contour btn-petit" id="export-generique">⬇️ Exporter les pseudos du générique (CSV)</button>
+        <button class="btn btn-contour btn-petit" id="rafraichir-parties">↻ Actualiser</button>
+      </div>
+      <p class="petit muted">Une partie de test se joue dans la session de test cachée : elle ne compte jamais (classements, statistiques, Guerre des pays). Chaque clic en relance une nouvelle.</p>
+      <h2>Parties</h2>
+      <p class="petit muted" id="parties-resume"></p>
+      <div id="liste-parties"></div>
+      <h2>Répartition des niveaux atteints</h2>
+      <div class="barres-pays" id="repartition-niveaux"></div>
+      <h2>Réussite de chaque question</h2>
+      <div id="stats-questions"></div>
+    </div>
+
     <!-- Statistiques -->
     <div data-panneau="stats" hidden>
       <div class="actions" style="margin:0 0 12px">
@@ -139,6 +163,7 @@
     <!-- Sessions -->
     <div data-panneau="sessions" hidden>
       <p class="petit muted">Toutes les heures sont en <b>heure de Bruxelles</b>.</p>
+      <div class="item" id="taches-etat" style="margin-bottom:12px"></div>
       <div class="liste" id="liste-sessions"></div>
       <h2>Journal des actions</h2>
       <div id="journal"></div>
