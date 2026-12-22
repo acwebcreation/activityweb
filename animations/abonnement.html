@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ActivityWeb : l'abonnement</title>
+<meta name="claude:search" content="Page de vente en français d'un abonnement mensuel ou annuel d'animations pour maisons de repos : planning de février interactif, contenu du pack, fiche animateur, programme de l'année, prix et questions fréquentes.">
+<meta name="description" content="Chaque mois : 8 animations de groupe, 2 quiz, 40 jeux individuels, 4 mini-activités et une chanson, prêts à imprimer. 29 €/mois ou 290 €/an.">
+<link rel="stylesheet" href="style.css">
+<style>
+.merci{background:var(--encre);color:#fff;padding:14px 20px;text-align:center}.merci p{margin:auto}
+.tete nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.tete nav a:last-child{font-weight:700}
+.accroche{padding-block:40px 34px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 56px;align-items:end}
+.accroche p{font-size:19px}.accroche .btn{margin-right:14px}
+.mural{background:linear-gradient(var(--fond) 50%,#fff 50%)}
+.plan{background:#fff;box-shadow:0 0 0 1px var(--trait),0 18px 40px #1d2b2826;border-radius:10px;padding:20px;display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:24px}
+.plan h2{font-size:26px;margin-bottom:12px}
+.jours{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.jours>b{font-size:15px;padding:2px 6px}.j{border:1px solid var(--trait);border-radius:4px;min-height:88px;padding:5px;display:grid;grid-template-rows:auto 1fr;gap:3px;font-size:14px;color:var(--gris)}
+.j button{border:0;border-radius:4px;padding:7px 8px;text-align:left;font:700 15px/1.2 Atkinson,sans-serif;cursor:pointer;color:#fff;background:var(--c)}
+.j button[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--encre)}
+.a{--c:var(--bleu)}.q{--c:var(--rouge)}.m{--c:var(--vert)}.s{--c:var(--encre)}
+.mob{display:none}.fiche h2{margin-bottom:16px}
+.det{border-left:2px solid var(--trait);padding-left:22px;align-self:start}.det .g{color:var(--c);font-weight:700;margin:0 0 4px}.det h3{font-size:25px;margin-bottom:10px}.det dl{margin:0;font-size:16px}.det dt{font-weight:700}.det dd{margin:0 0 10px}
+.compte{width:100%;border-collapse:collapse;margin-top:26px}.compte td{border-top:1px solid var(--trait);padding:16px 20px 16px 0;vertical-align:baseline}.compte tr:last-child td{border-bottom:1px solid var(--trait)}
+.compte td:first-child{font:800 40px/1 Gabarito,sans-serif;width:92px;color:var(--rouge)}.compte td:nth-child(2){font:700 21px/1.2 Gabarito,sans-serif;width:32%}
+.bleu{background:var(--bleu);color:#fff}.fiche{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:center}
+.feuille{background:#fff;color:var(--encre);padding:30px 32px;font-size:16px}.feuille h3{font-size:28px}.feuille .ligne{border-block:1px solid var(--trait);padding:8px 0;margin:12px 0}.feuille ul,.feuille ol{margin:0 0 12px;padding-left:22px}.feuille h4{margin:0 0 3px;font:700 17px Gabarito,sans-serif}
+.niv{display:grid;grid-template-columns:1fr 1fr;gap:20px}.niv p{margin:0}
+.an{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin:30px 0 0;padding:0;list-style:none}.an li{border-top:4px solid var(--encre);padding-top:10px}.an h3{margin-bottom:3px}.an p{margin:0}.an em{display:block;font-style:normal;font-weight:700;color:var(--rouge);margin-top:6px}
+#prix{background:var(--fond);color:#fff}.prix{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+.of{background:#fff;color:var(--encre);padding:32px;border-radius:10px}.of.top{box-shadow:0 0 0 4px var(--ocre)}.of .mt{font:800 60px/1 Gabarito,sans-serif;margin:12px 0 4px}.of .mt span{font-size:24px}.of ul{padding-left:20px;margin:16px 0 22px}.of li{margin-bottom:6px}.of .btn{width:100%;margin-bottom:10px}
+.faq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px}details{border-top:1px solid var(--trait)}details:last-child{border-bottom:1px solid var(--trait)}summary{cursor:pointer;font:700 19px/1.3 Gabarito,sans-serif;padding:16px 0}
+.note{font-weight:700;margin-top:14px}
+@media(max-width:960px){.plan,.accroche,.fiche,.prix,.faq{grid-template-columns:minmax(0,1fr)}.fiche,.faq{gap:28px}.det{border-left:0;border-top:2px solid var(--trait);padding:16px 0 0}.an{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.jours{grid-template-columns:minmax(0,1fr)}.jours>b,.j.vide{display:none}.mob{display:inline}.j{min-height:0;grid-template-columns:84px 1fr;grid-template-rows:auto;align-items:center;border:0;padding:0;font-size:15px}.j button{min-height:44px}.plan{padding:16px}.of,.feuille{padding:22px}.accroche .btn{width:100%;margin:0 0 10px}
+.compte td{display:block;border:0!important;padding:0!important;width:auto!important}.compte tr{display:block;border-top:1px solid var(--trait);padding:14px 0}.niv{grid-template-columns:1fr}}
+@media(max-width:420px){.an{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<div class="merci" id="merci" role="status" hidden><p></p></div>
+<div class="tete"><div class="w"><nav><a class="nom" href="index.html">ActivityWeb</a><a href="#prix">Voir les prix</a></nav>
+<div class="accroche"><h1>Votre mois d'animation est prêt avant de commencer</h1>
+<div><p>Chaque mois, un pack complet à imprimer : jeux de groupe, quiz, cahiers individuels et fiches animateur. Vous choisissez la salle et l'heure.</p>
+<a class="btn" href="#prix">Découvrir l'abonnement</a></div></div></div></div>
+<div class="mural"><div class="w"><div class="plan"><div><h2>Février 2027 : amour et carnaval</h2><div class="jours" id="jours"></div></div>
+<div class="det" id="det" aria-live="polite"></div></div></div></div>
+
+<section><div class="w"><h2>Dans chaque pack mensuel</h2><p>Les quantités sont les mêmes chaque mois. Seuls les thèmes et les jeux changent.</p>
+<table class="compte"><tbody>
+<tr><td>8</td><td>animations de groupe</td><td>Deux par semaine, 45 minutes chacune. Fiche animateur et matériel à imprimer inclus.</td></tr>
+<tr><td>2</td><td>quiz à projeter</td><td>20 questions et des réponses commentées, avec une version papier si vous n'avez pas d'écran.</td></tr>
+<tr><td>40</td><td>jeux individuels</td><td>Un cahier facile et un cahier plus difficile, en gros caractères, avec les solutions.</td></tr>
+<tr><td>4</td><td>mini-activités</td><td>Dix minutes à deux, en chambre ou avec un résident désorienté.</td></tr>
+<tr><td>1</td><td>chanson originale</td><td>L'audio et les paroles en très grand, pour chanter ensemble.</td></tr>
+<tr><td>5</td><td>supports d'organisation</td><td>Le planning du mois et quatre affiches à compléter avec vos lieux et vos heures.</td></tr>
+</tbody></table></div></section>
+
+<section class="bleu"><div class="w fiche"><div><h2>Une fiche, et n'importe quel collègue peut animer</h2>
+<p>Un remplaçant ou un bénévole peut prendre le relais : le matériel, le déroulé et les phrases à dire tiennent sur une feuille recto verso.</p>
+<p>Chaque jeu a une version plus facile et une version plus difficile, et peut se faire assis.</p></div>
+<article class="feuille"><h3>Tu préfères ? Spécial amoureux</h3><p class="ligne">45 min, 6 à 15 résidents, préparation 5 min</p>
+<h4>Matériel</h4><ul><li>15 cartes « Tu préfères ? » découpées</li><li>Un carton rouge et un carton bleu par résident</li></ul>
+<h4>Déroulé</h4><ol><li>Lisez la carte lentement, deux fois.</li><li>Chacun lève la couleur de son choix.</li><li>Demandez à une personne de chaque camp de raconter pourquoi.</li></ol>
+<h4>À dire</h4><p>« Une lettre d'amour ou un bouquet de fleurs ? Il n'y a pas de mauvaise réponse. »</p>
+<div class="niv"><p><b>Plus facile :</b> montrez deux images et laissez le résident pointer.</p><p><b>Plus difficile :</b> le groupe devine d'abord le choix de la majorité.</p></div></article></div></section>
+
+<section><div class="w"><h2>Douze mois, sans refaire toujours les mêmes jeux</h2>
+<p>Le loto, la photo-souvenir et les proverbes reviennent chaque mois, avec un nouveau contenu. Les cinq autres jeux tournent : le même ne revient que tous les quatre mois.</p>
+<ul class="an" id="an"></ul></div></section>
+
+<section id="prix"><div class="w"><h2>Tarif de lancement</h2><p>Le prix passera ensuite à 39 €/mois ou 390 €/an pour les nouveaux abonnés. Vous gardez le vôtre tant que votre abonnement continue.</p>
+<div class="prix"><div class="of top"><h3>Abonnement annuel</h3><p class="mt">290 € <span>par an</span></p><p>Deux mois offerts par rapport au mensuel.</p>
+<ul><li>Les 12 packs mensuels</li><li><b>En plus, 4 Grandes Fêtes</b> : un après-midi de 2 h avec les familles, à chaque saison</li><li>108 jeux de groupe sur l'année, soit moins de 3 € le jeu</li><li>Copies illimitées dans votre établissement</li></ul>
+<a class="btn" data-p="stripeAnnuel" href="#prix">S'abonner pour 290 €/an</a><a class="btn b2" id="fact" href="#">Demander une facture</a><p style="font-size:15px;margin:0">Paiement par virement possible : écrivez à contact@activityweb.be.</p></div>
+<div class="of"><h3>Abonnement mensuel</h3><p class="mt">29 € <span>par mois</span></p><p>Vous arrêtez quand vous voulez.</p>
+<ul><li>Un pack complet chaque mois</li><li>Copies illimitées dans votre établissement</li><li>Sans les 4 Grandes Fêtes</li></ul>
+<a class="btn b2" data-p="stripeMensuel" href="#prix">S'abonner pour 29 €/mois</a></div></div>
+<p class="note" id="note" role="status" hidden></p><p style="margin-top:18px;font-size:15px">Prix par établissement. Pas de TVA à ajouter : ActivityWeb est sous le régime belge de la franchise.</p></div></section>
+
+<section><div class="w faq"><h2>Questions fréquentes</h2><div>
+<details open><summary>Quand est-ce que je reçois les packs ?</summary><p>Le premier pack est celui de février 2027. Chaque pack arrive par e-mail au moins 10 jours avant le début du mois. Si vous vous abonnez en cours de mois, vous recevez tout de suite le pack de ce mois.</p></details>
+<details><summary>De quoi ai-je besoin ?</summary><p>D'une imprimante A4 et de ciseaux. Chaque fichier existe en couleur et en noir et blanc. Les autres objets, comme un ballon ou des quilles, sont courants et indiqués sur la fiche.</p></details>
+<details><summary>Est-ce adapté aux résidents désorientés ?</summary><p>Chaque animation a une version plus facile, et les 4 mini-activités du mois sont pensées pour un moment à deux. Ce sont des loisirs, pas un soin ni une thérapie.</p></details>
+<details><summary>Et pour un centre de revalidation ?</summary><p>Les cahiers plus difficiles, les quiz et les jeux en équipes conviennent bien à des patients plus jeunes. Certains thèmes de souvenirs s'adressent davantage aux aînés.</p></details>
+<details><summary>Combien de collègues peuvent s'en servir ?</summary><p>Toute l'équipe d'un même établissement, avec autant de copies que nécessaire. Un groupe de plusieurs maisons prend un abonnement par établissement.</p></details>
+<details><summary>Comment arrêter l'abonnement ?</summary><p>Par un simple e-mail. Le mensuel s'arrête à la fin du mois payé, l'annuel à la fin de l'année payée. Vous gardez les packs déjà reçus.</p></details>
+<details><summary>Que faire pour les recettes et les odeurs ?</summary><p>La fiche rappelle de vérifier avec l'équipe de soins les allergies, le diabète et les textures adaptées.</p></details>
+</div></div></section>
+<footer class="pied"><div class="w"><p>ActivityWeb, à Dilbeek (Belgique). BCE 0558.802.548. contact@activityweb.be</p>
+<p><a href="https://www.activityweb.be/mentions-legales.html">Mentions légales</a><a href="https://www.activityweb.be/cgv.html">CGV</a><a href="https://www.activityweb.be/politique-confidentialite.html">Confidentialité</a></p></div></footer>
+<script src="config.js"></script>
+<script>{
+const $=i=>document.getElementById(i),G={a:"Animation de groupe, 45 min",q:"Quiz à projeter, 20 questions",m:"Mini-activité, 10 min",s:"Chanson originale"};
+// jour : [type, titre, ce qu'on fait, matériel fourni, version plus facile]
+const E={
+2:["a","Loto de la Chandeleur","On tire une image, chacun la cherche sur son carton. Crêpe, masque, tambour, citron…","24 cartons et les cartes à tirer","Jouer à deux sur un seul carton"],
+3:["m","Quel masque ?","On regarde des masques et on dit lequel fait rire, lequel fait peur.","8 images en grand format","Choisir entre deux images"],
+4:["a","Vrai ou faux","20 affirmations sur les crêpes, les carnavals et les amoureux célèbres.","Les affirmations et leurs réponses commentées","Répondre avec le pouce levé ou baissé"],
+8:["a","Atelier masques","Chacun décore son masque, prêt pour le Mardi gras du lendemain.","4 modèles de masques à découper","Masques déjà découpés, gommettes à coller"],
+9:["q","Carnavals d'ici et d'ailleurs","Binche, Venise, Rio, Nice : on voyage en costume le jour du Mardi gras.","Le quiz à projeter et sa version papier","Garder deux réponses au lieu de trois"],
+10:["m","Tissus à toucher","Velours, satin, laine : on touche, on compare, on raconte un vêtement.","La liste des tissus et les questions","Un seul tissu à la fois"],
+11:["a","Tu préfères ? Spécial amoureux","15 dilemmes tendres ou drôles. Chacun vote, puis on raconte.","15 cartes et les cartons de vote","Pointer une image"],
+12:["a","Photo-souvenir : les mariages","Des images et des questions pour parler des bals, des rencontres et des noces.","10 images et 20 questions","Décrire simplement ce que l'on voit"],
+16:["a","Le juste prix d'autrefois","Un bouquet, une robe, une entrée au bal : combien cela coûtait-il ?","Les cartes d'objets et leurs prix d'époque","Choisir entre deux prix"],
+17:["m","Mot doux à compléter","On termine ensemble une petite phrase, puis on l'offre à quelqu'un.","6 cartes à compléter","Choisir le mot parmi trois"],
+18:["a","Proverbes du cœur","« L'amour est… aveugle. » On complète, on explique, on en invente.","30 débuts de proverbes en grand","Donner la première lettre"],
+22:["a","Quilles à défis","Chaque quille tombée donne un défi à faire ou une anecdote à raconter.","20 cartes de défis","Lancer assis, à courte distance"],
+23:["q","Les couples célèbres","De Roméo et Juliette aux duos du cinéma : qui va avec qui ?","Le quiz à projeter et sa version papier","Relier deux portraits décrits à voix haute"],
+24:["m","Les paires","On retrouve ce qui va ensemble : tasse et soucoupe, aiguille et fil.","12 paires d'images","Commencer avec trois paires"],
+26:["s","La valse du premier rendez-vous","On écoute, puis on chante le refrain ensemble pour finir le mois.","L'audio et les paroles en très grand","Se balancer ou battre la mesure"]};
+const N=["Lundi","Mardi","Mercredi","Jeudi","Vendredi"];let h=N.map(n=>`<b>${n}</b>`).join("");
+for(let w=0;w<4;w++)N.forEach((n,i)=>{const d=1+w*7+i,e=E[d];h+=`<div class="j ${e?"":"vide"}"><span>${d===1?"1er":d}<span class="mob"></span></span>${e?`<button type="button" class="${e[0]}" data-d="${d}" aria-pressed="false">${e[1]}</button>`:""}</div>`});
+$("jours").innerHTML=h;
+document.querySelectorAll(".j button").forEach(b=>{const s=b.parentNode.querySelector(".mob"),d=+b.dataset.d;s.textContent=" "+N[(d-1)%7].slice(0,3).toLowerCase()+".";});
+const voir=d=>{const e=E[d];document.querySelectorAll(".j button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.d==d));
+$("det").innerHTML=`<p class="g ${e[0]}">${G[e[0]]}</p><h3>${e[1]}</h3><p>${e[2]}</p><dl><dt>À imprimer ou à lancer</dt><dd>${e[3]}</dd><dt>Plus facile</dt><dd>${e[4]}</dd></dl>`};
+$("jours").onclick=e=>{const b=e.target.closest("button");if(!b)return;voir(b.dataset.d);if(innerWidth<=960)$("det").scrollIntoView({block:"nearest"})};voir(11);
+$("an").innerHTML=[["Janvier","On recommence !","La fête d'hiver : le goûter au coin du feu"],["Février","Amour et carnaval"],["Mars","La pluie et le beau temps","La fête de printemps : au jardin"],["Avril","Pâques et poissons"],["Mai","Métiers d'autrefois et mamans"],["Juin","Au bal ! Et les papas","La fête d'été : la guinguette"],["Juillet","Fêtes, vélo et vacances"],["Août","La mer et les voyages"],["Septembre","Retour à l'école","La fête d'automne : les vendanges"],["Octobre","À table !"],["Novembre","Cinéma, radio et télé"],["Décembre","Saint-Nicolas et Noël"]].map(([m,t,f])=>`<li><h3>${m}</h3><p>${t}</p>${f?`<em>${f}</em>`:""}</li>`).join("");
+const reserve=t=>`mailto:${CONFIG.email}?subject=${encodeURIComponent("Réservation : abonnement "+t)}&body=${encodeURIComponent("Bonjour,\n\nNous souhaitons réserver l'abonnement "+t+" au tarif de lancement.\n\nNom de l'établissement :\nCommune :\nE-mail pour recevoir les packs :\n")}`;
+document.querySelectorAll("[data-p]").forEach(a=>{const u=CONFIG[a.dataset.p],an=a.dataset.p==="stripeAnnuel";if(u)a.href=u;else{a.href=reserve(an?"annuel à 290 €":"mensuel à 29 €");a.textContent=an?"Réserver à 290 €/an":"Réserver à 29 €/mois";$("note").textContent=`Les abonnements ouvrent en janvier 2027. Vous pouvez déjà réserver par e-mail à ${CONFIG.email} : vous ne payez rien maintenant.`;$("note").hidden=false;$("fact").hidden=true}});
+$("fact").href=`mailto:${CONFIG.email}?subject=${encodeURIComponent("Abonnement annuel : demande de facture")}&body=${encodeURIComponent("Bonjour,\n\nNous souhaitons l'abonnement annuel à 290 €.\n\nNom de l'établissement :\nAdresse :\nNuméro d'entreprise :\nE-mail pour recevoir les packs :\n")}`;
+let i;try{i=sessionStorage.getItem("inscrit")}catch{}
+if(i){$("merci").firstElementChild.textContent=i==="oui"?"Merci, votre inscription est enregistrée. L'extrait vous sera envoyé en janvier. En attendant, voici ce que contient un mois complet.":"Mode aperçu : ici s'affichera « Merci ! Votre extrait arrive par e-mail. »";$("merci").hidden=false}
+}</script></body></html>

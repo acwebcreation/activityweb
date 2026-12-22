@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ActivityWeb : extrait gratuit</title>
+<meta name="claude:search" content="Page d'inscription en français pour recevoir un extrait gratuit d'animations pour maisons de repos : loto en images, quiz et jeux à imprimer. On peut jouer sur un carton de loto. Fond vert foncé. Mène à la page d'abonnement.">
+<meta name="description" content="Un loto en images, un quiz et 5 jeux prêts à imprimer pour vos résidents. Gratuit, pour maisons de repos, EHPAD et centres de revalidation.">
+<link rel="stylesheet" href="style.css">
+<style>
+.duo{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center;padding-block:44px 64px}
+.duo h1{margin-bottom:18px}.chapo{font-size:19px}
+form{display:grid;gap:14px;max-width:470px;margin-top:24px}label{font-weight:700;display:grid;gap:5px}
+label small{font-weight:400;font-size:15px}
+input{height:52px;border:2px solid var(--encre);border-radius:8px;padding:0 14px;font:17px Atkinson,sans-serif;background:#fff;color:var(--encre);width:100%}
+.fin{font-size:15px;margin:0}.err{color:#ffd9a0;font-weight:700;margin:0}
+.carton{background:#fff;color:var(--encre);padding:18px;border-radius:10px;max-width:480px;justify-self:end;width:100%}
+.carton header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}
+.grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grille button{position:relative;aspect-ratio:1/1.06;border:2px solid var(--trait);border-radius:4px;background:#fff;padding:8px 4px 6px;font:700 15px/1.1 Atkinson,sans-serif;color:var(--encre);cursor:pointer;display:grid;grid-template-rows:1fr auto;justify-items:center}
+.grille svg{width:100%;height:100%;max-height:92px}
+.grille button::after{content:"";position:absolute;left:22%;right:22%;top:9%;aspect-ratio:1;border-radius:50%;background:var(--rouge);opacity:0;transform:scale(1.5);transition:.18s}
+.grille button[aria-pressed=true]::after{opacity:.86;transform:none}
+.etat{margin:12px 0 0;min-height:27px}
+.recu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin:34px 0 0;padding:0;list-style:none}
+.recu b{display:block;font:800 60px/1 Gabarito,sans-serif;color:var(--rouge);margin-bottom:8px}.recu p{margin-top:8px}
+@media(max-width:860px){.duo{grid-template-columns:minmax(0,1fr);gap:36px;padding-block:28px 48px}.carton{justify-self:start}}
+@media(max-width:700px){.recu{grid-template-columns:minmax(0,1fr);gap:26px}}
+</style></head><body>
+<div class="avis" id="apercu" hidden>Mode aperçu : aucune adresse n'est enregistrée.</div>
+<div class="tete"><div class="w"><span class="nom">ActivityWeb</span>
+<div class="duo"><div>
+<h1>Un loto, un quiz et 5 jeux prêts pour vos résidents</h1>
+<p class="chapo">Imprimez, lisez la fiche, animez. L'extrait est gratuit pour les maisons de repos, les EHPAD et les centres de revalidation.</p>
+<form id="f" novalidate>
+<label for="mail">Votre e-mail professionnel<input id="mail" name="email" type="email" autocomplete="email" required></label>
+<label for="etab"><span>Nom de l'établissement <small>(facultatif)</small></span><input id="etab" name="etablissement" autocomplete="organization"></label>
+<p class="err" id="err" role="alert" hidden></p>
+<button class="btn" id="go">Recevoir l'extrait gratuit</button>
+<p class="fin">L'extrait est envoyé en janvier 2027 à tous les inscrits, suivi de quelques e-mails sur l'abonnement. Pour ne plus en recevoir, il suffit de répondre « non merci ». <a href="https://www.activityweb.be/politique-confidentialite.html">Confidentialité</a></p>
+</form></div>
+<div class="carton"><header><h2 style="font-size:24px;margin:0">Loto de la Chandeleur</h2><span style="white-space:nowrap">Carton 7</span></header>
+<div class="grille" id="g"></div><p class="etat" id="etat" aria-live="polite">Essayez : posez vos pions sur les images.</p></div>
+</div></div></div>
+<section><div class="w"><h2>Ce que vous recevez par e-mail</h2>
+<p>Des PDF en A4, en gros caractères, en couleur et en noir et blanc. Vous pouvez faire autant de copies que nécessaire dans votre établissement.</p>
+<ul class="recu">
+<li><b>24</b><h3>cartons de loto en images</h3><p>Avec les cartes à tirer et la fiche animateur : matériel, déroulé, phrases à dire. Comptez 45 minutes.</p></li>
+<li><b>20</b><h3>questions de quiz</h3><p>Sur les carnavals d'ici et d'ailleurs. Chaque réponse est commentée, pour lancer la conversation.</p></li>
+<li><b>5</b><h3>jeux à faire seul</h3><p>Mots mêlés, intrus, mots à compléter, avec les solutions. Pour l'après-midi ou en chambre.</p></li>
+</ul></div></section>
+<footer class="pied"><div class="w"><p>ActivityWeb, à Dilbeek (Belgique). BCE 0558.802.548. contact@activityweb.be</p>
+<p><a href="https://www.activityweb.be/mentions-legales.html">Mentions légales</a><a href="https://www.activityweb.be/cgv.html">CGV</a><a href="https://www.activityweb.be/politique-confidentialite.html">Confidentialité</a></p></div></footer>
+<script src="config.js"></script>
+<script>{
+const s='stroke="#1d2b28" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
+const img=[
+["Crêpe",`<ellipse cx="32" cy="42" rx="28" ry="12" fill="#e6ebe9" ${s}/><ellipse cx="32" cy="37" rx="21" ry="9" fill="#dba556" ${s}/><path d="M22 36q4-3 8 0M35 40q4-3 8 0" fill="none" ${s}/><path d="M25 22q-4-5 0-10M38 22q-4-5 0-10" fill="none" ${s}/>`],
+["Masque",`<path d="M5 24q27-14 54 0-2 24-17 22-6-1-10-8-4 7-10 8Q7 48 5 24z" fill="#3d5f8a" ${s}/><ellipse cx="20" cy="31" rx="7" ry="5" fill="#fff" ${s}/><ellipse cx="44" cy="31" rx="7" ry="5" fill="#fff" ${s}/><path d="M32 18V6M32 18l-9-9M32 18l9-9" ${s}/>`],
+["Cœur",`<path d="M32 55C4 36 6 12 20 12q9 0 12 9 3-9 12-9c14 0 16 24-12 43z" fill="#a5434c" ${s}/>`],
+["Tambour",`<path d="M10 24v24q22 12 44 0V24" fill="#a5434c" ${s}/><ellipse cx="32" cy="24" rx="22" ry="8" fill="#fff" ${s}/><path d="M10 28l11 25 11-21 11 21 11-25" fill="none" ${s}/><path d="M22 20L8 6M42 20L56 6" ${s}/>`],
+["Citron",`<path d="M6 34q4-2 6-7Q22 12 40 17q10 3 13 11l6 4-5 5q-4 13-20 14-16 0-22-12-2-4-6-5z" fill="#e3bd55" ${s}/><path d="M24 26q6-4 13-2" fill="none" ${s}/>`],
+["Bougie",`<rect x="24" y="26" width="16" height="28" fill="#fff" ${s}/><path d="M32 26v-5" ${s}/><path d="M32 21q-8-7 0-17 8 10 0 17z" fill="#d9a441" ${s}/><path d="M14 55h36" ${s}/><path d="M24 33q5 6 8 0t8 0" fill="none" ${s}/>`],
+["Trompette",`<path d="M6 30h32l18-13v30L38 34H6z" fill="#d9a441" ${s}/><path d="M16 34v9q0 6 7 6h6q7 0 7-6v-9M19 30v-8M26 30v-8M33 30v-8" fill="none" ${s}/>`],
+["Chapeau",`<path d="M32 8L14 50h36z" fill="#5c7d50" ${s}/><path d="M25 25l14 9M20 37l22 11" stroke="#fff" stroke-width="4"/><path d="M32 8L14 50h36z" fill="none" ${s}/><circle cx="32" cy="8" r="5" fill="#d9a441" ${s}/><path d="M8 51h48" ${s}/>`],
+["Confettis",[[12,14,"#a5434c"],[30,8,"#3d5f8a"],[50,16,"#d9a441"],[20,30,"#5c7d50"],[40,28,"#a5434c"],[56,38,"#3d5f8a"],[10,46,"#d9a441"],[30,46,"#3d5f8a"],[46,52,"#5c7d50"]].map(([x,y,c],i)=>`<rect x="${x-4}" y="${y-3}" width="9" height="7" rx="1" fill="${c}" transform="rotate(${i*37} ${x} ${y})" ${s}/>`).join("")]];
+const g=document.getElementById("g"),etat=document.getElementById("etat");
+g.innerHTML=img.map(([n,d])=>`<button type="button" aria-pressed="false"><svg viewBox="0 0 64 60" aria-hidden="true">${d}</svg>${n}</button>`).join("");
+g.onclick=e=>{const b=e.target.closest("button");if(!b)return;b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!=="true");
+const p=[...g.children].map(x=>x.getAttribute("aria-pressed")==="true"),n=p.filter(Boolean).length,l=[0,3,6].filter(i=>p[i]&&p[i+1]&&p[i+2]).length;
+etat.textContent=n===9?"Carton plein ! Il y en a 24 différents dans l'extrait.":l?(l===1?"Une ligne ! On continue ?":"Deux lignes ! Plus qu'une."):n?`${n} pion${n>1?"s":""} posé${n>1?"s":""}.`:"Essayez : posez vos pions sur les images."};
+document.getElementById("apercu").hidden=!!CONFIG.formulaire;
+const f=document.getElementById("f"),err=document.getElementById("err"),go=document.getElementById("go"),mail=document.getElementById("mail");
+f.onsubmit=async e=>{e.preventDefault();err.hidden=true;const dire=t=>{err.textContent=t;err.hidden=false};
+if(!mail.value.trim()||!mail.checkValidity()){dire("Entrez une adresse e-mail complète, par exemple animation@residence.be.");mail.focus();return}
+if(CONFIG.formulaire){go.disabled=true;go.textContent="Envoi en cours…";
+try{const r=await fetch(CONFIG.formulaire,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({access_key:CONFIG.cle,subject:"Maisons de repos : demande de l'extrait gratuit",from_name:"ActivityWeb Site",email:mail.value.trim(),"Établissement":document.getElementById("etab").value.trim()||"non précisé"})});if(!r.ok)throw 0}
+catch{dire(`L'inscription n'est pas passée. Réessayez, ou écrivez à ${CONFIG.email}.`);go.disabled=false;go.textContent="Recevoir l'extrait gratuit";return}}
+try{sessionStorage.setItem("inscrit",CONFIG.formulaire?"oui":"apercu")}catch{}
+location.href="abonnement.html"};
+}</script></body></html>
